@@ -1,69 +1,83 @@
-import Image from "next/image";
+"use client";
+
+import { useRef, useState, useSyncExternalStore } from "react";
+import { X } from "lucide-react";
+import VerticalTicker from "@/components/layout/VerticalTicker";
+import GlobalNav from "@/components/layout/GlobalNav";
+import FrostedSubNav from "@/components/layout/FrostedSubNav";
+import Footer from "@/components/layout/Footer";
+import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
+import HeroSection from "@/components/sections/HeroSection";
+import VendorMarquee from "@/components/sections/VendorMarquee";
+import HowItWorks from "@/components/sections/HowItWorks";
+import PromoBanner from "@/components/sections/PromoBanner";
+import FeaturesAndProof from "@/components/sections/FeaturesAndProof";
+import MaintenanceSection from "@/components/sections/MaintenanceSection";
+import FaqSection from "@/components/sections/FaqSection";
+import { categories, kit, kitItems } from "@/data/site-content";
+import { fallbackProducts } from "@/data/fallback-products";
+import "./landing.css";
+
+const cartKey = "elektron:starter-kit-count";
+function subscribe(listener: () => void) {
+  window.addEventListener("storage", listener);
+  window.addEventListener("kit-change", listener);
+  return () => {
+    window.removeEventListener("storage", listener);
+    window.removeEventListener("kit-change", listener);
+  };
+}
+let memoryCount = 0;
+function getCount() {
+  try {
+    const value = Number(localStorage.getItem(cartKey));
+    return Number.isSafeInteger(value) && value > 0 ? value : 0;
+  } catch { return memoryCount; }
+}
+function updateCount(value: number) {
+  memoryCount = value;
+  try { localStorage.setItem(cartKey, String(value)); } catch { /* Session-only cart. */ }
+  window.dispatchEvent(new Event("kit-change"));
+}
 
 export default function Home() {
-  return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
-  );
+  const kits = useSyncExternalStore(subscribe, getCount, () => 0);
+  const [panel, setPanel] = useState<"بحث" | "الملف الشخصي" | "السلة">("بحث");
+  const [category, setCategory] = useState("");
+  const [query, setQuery] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
+  function open(value: typeof panel) {
+    setPanel(value);
+    dialog.current?.showModal();
+  }
+  function chooseCategory(value: string) {
+    setCategory(value);
+    document.getElementById("catalog")?.scrollIntoView();
+  }
+  const results = fallbackProducts.filter(p => (p.name + " " + p.slug).toLowerCase().includes(query.trim().toLowerCase()));
+  return <div id="top">
+    <VerticalTicker />
+    <GlobalNav count={kits * kitItems.reduce((n, item) => n + item.quantity, 0)} onCategory={chooseCategory}
+      onCart={() => open("السلة")} onProfile={() => open("الملف الشخصي")} onSearch={() => open("بحث")} />
+    <FrostedSubNav />
+    <main>
+      <HeroSection /><VendorMarquee /><HowItWorks />
+      <nav className="canvas category-bar" aria-label="فئات الكتالوج"><div className="wrap chips">
+        {["", ...categories].map(c => <button key={c} className="pill outline" aria-pressed={category === c} onClick={() => chooseCategory(c)}>{c || "الكل"}</button>)}
+      </div></nav>
+      <section className="band paper" id="catalog"><div className="wrap"><h2>{category || "كتالوج القطع"}</h2><p>قريبًا، قطع المشروع ومواصفاتها وأسعارها.</p></div></section>
+      <section className="band assembler" id="ai-assembler"><div className="wrap"><h2>مساعد تجميع المشاريع</h2><p>قريبًا، اختَر حزمة أو صِف فكرتك لتراجع قطعها وتكلفتها.</p></div></section>
+      <PromoBanner onAddStarterKit={() => { updateCount(getCount() + 1); open("السلة"); }} />
+      <FeaturesAndProof /><MaintenanceSection /><FaqSection />
+    </main>
+    <Footer /><FloatingWhatsApp />
+    <dialog ref={dialog} className="panel" aria-labelledby="panel-title">
+      <div className="row"><h2 id="panel-title">{panel}</h2><button aria-label="إغلاق" onClick={() => dialog.current?.close()}><X /></button></div>
+      {panel === "بحث" && <><input type="search" aria-label="اسم القطعة" placeholder="ابحث باسم القطعة" value={query} onChange={e => setQuery(e.target.value)} />
+        <ul>{results.map(p => <li key={p.id}>{p.name} <bdi>${p.price_usd.toFixed(2)}</bdi></li>)}</ul>{!results.length && <p>ما لقينا قطعة بهذا الاسم.</p>}</>}
+      {panel === "الملف الشخصي" && <p>تقدر تطلب كزائر. تسجيل الدخول لحفظ المشاريع يتوفر قريبًا.</p>}
+      {panel === "السلة" && (kits ? <><h3>{kit.title}</h3><ul>{kitItems.map(i => <li key={i.product.id}>{i.product.name} × {i.quantity * kits}</li>)}</ul>
+        <p>الإجمالي <bdi>${(kits * kit.price).toFixed(2)} USD</bdi></p><button className="pill outline" onClick={() => updateCount(kits - 1)}>إزالة باقة واحدة</button></> : <p>سلتك فارغة.</p>)}
+    </dialog>
+  </div>;
 }
