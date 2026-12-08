@@ -1,0 +1,81 @@
+"use client";
+
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { fallbackPresets } from "@/data/fallback-presets";
+import { fallbackProducts } from "@/data/fallback-products";
+import { assemblyTotal } from "@/lib/assembly-parts";
+import type { AssemblerResponse, Preset } from "@/types/elektron";
+import AssemblyResult from "./AssemblyResult";
+
+const examples = ["نظام ري ذكي بمضخة مياه صغيرة", "شاشة تعرض حرارة الغرفة ورطوبتها"];
+type Selection = { prompt: string; bundle: AssemblerResponse };
+
+export default function AiAssemblerSection() {
+  const [prompt, setPrompt] = useState("");
+  const [selected, setSelected] = useState<Selection | null>(null);
+  const [presetId, setPresetId] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const pending = useRef<AbortController | null>(null);
+  useEffect(() => () => pending.current?.abort(), []);
+
+  function choosePreset(preset: Preset) {
+    pending.current?.abort();
+    setBusy(false);
+    setError("");
+    setPresetId(preset.id);
+    setSelected({
+      prompt: preset.prompt,
+      bundle: { ...preset, is_verified_preset: true, needs_review: false, total_usd: assemblyTotal(preset.items, fallbackProducts) },
+    });
+  }
+
+  async function assemble(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const description = prompt.trim();
+    if (description.length < 3 || description.length > 500) {
+      setError("اكتب وصفًا من ٣ إلى ٥٠٠ حرف."); return;
+    }
+    pending.current?.abort();
+    const controller = new AbortController();
+    pending.current = controller;
+    setBusy(true);
+    setSelected(null);
+    setPresetId("");
+    setError("");
+    try {
+      const response = await fetch("/api/assemble", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ prompt: description }), signal: controller.signal,
+      });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || "تعذّر تجهيز الاقتراح.");
+      if (!controller.signal.aborted) setSelected({ prompt: description, bundle: data });
+    } catch (cause) {
+      if (!controller.signal.aborted) setError(cause instanceof TypeError || !(cause instanceof Error)
+        ? "تعذّر الاتصال بالمساعد. جرّب حزمة جاهزة أو أعد المحاولة." : cause.message);
+    } finally {
+      if (!controller.signal.aborted) setBusy(false);
+    }
+  }
+
+  return <section className="band assembler project-lab" id="ai-assembler" aria-labelledby="assembler-title">
+    <div className="wrap"><h2 id="assembler-title">مساعد تجميع المشاريع</h2>
+      <div className="assembly-inputs">
+        <div><h3>ابدأ بحزمة معتمدة</h3><p>اختَر مشروعًا لعرض قطعه وتكلفته وخريطة توصيله.</p>
+          <div className="preset-list">{fallbackPresets.map(preset => <button key={preset.id}
+            aria-pressed={preset.id === presetId} onClick={() => choosePreset(preset)}>{preset.title}</button>)}</div>
+        </div>
+        <form onSubmit={assemble}><label htmlFor="project-prompt">أيش ناوي تسوّي؟</label>
+          <textarea id="project-prompt" value={prompt} onChange={e => setPrompt(e.target.value)} minLength={3} maxLength={500} required
+            placeholder="صِف الفكرة، واللوحة وجهد التغذية إذا تعرفهما." rows={3} />
+          <div className="example-chips">{examples.map(example => <button key={example} type="button" onClick={() => setPrompt(example)}>{example}</button>)}</div>
+          <button className="pill primary" disabled={busy}>{busy ? "جارٍ تجميع القطع…" : "جمّع قطع مشروعي"}</button>
+          <span role="status" className="sr-only">{busy ? "جارٍ تجميع القطع" : ""}</span>
+          {error && <p className="assembly-error" role="alert">{error}</p>}
+        </form>
+      </div>
+      {selected && <AssemblyResult key={presetId || selected.prompt} result={selected.bundle} prompt={selected.prompt} />}
+    </div>
+  </section>;
+}

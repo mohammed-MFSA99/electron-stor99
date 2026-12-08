@@ -58,6 +58,7 @@ export interface Preset {
 }
 
 export interface AssemblerResponse {
+  clarification_question?: string;
   title: string;
   summary: string;
   is_verified_preset: boolean;

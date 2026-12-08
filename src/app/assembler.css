@@ -1,0 +1,29 @@
+.project-lab { position: relative; isolation: isolate; overflow-wrap: anywhere; background: var(--ink); color: var(--paper); }
+.project-lab::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--board) center/cover; opacity: .045; pointer-events: none; }
+.assembly-inputs { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(24px, 5vw, 80px); }
+.assembly-inputs h3, .assembly-inputs label { display: block; margin: 0 0 8px; font-size: 21px; font-weight: 700; }
+.assembly-inputs textarea { width: 100%; border-radius: 12px; padding: 12px 15px; background: var(--canvas); color: var(--ink); resize: vertical; }
+.preset-list { display: grid; gap: 8px; margin-block-start: 16px; }
+.preset-list button, .example-chips button { padding: 9px 15px; border: 1px solid #ffffff55; border-radius: 9999px; }
+.preset-list button { text-align: start; }
+.preset-list button[aria-pressed=true] { color: var(--ink); background: var(--paper); }
+.example-chips, .assembly-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-block: 12px; }
+.example-chips button { font-size: 14px; }
+.project-lab button:disabled { opacity: .6; cursor: default; }
+.assembly-result { margin-block-start: 30px; padding: clamp(16px, 4vw, 42px); border: var(--rule); border-radius: 18px; background: var(--canvas); color: var(--ink); }
+.assembly-result h3 { font-size: clamp(24px, 3vw, 36px); }
+.assembly-result h4 { font-weight: 700; margin-block: 18px 8px; font-size: 19px; }
+.verified-status, .review-status { display: inline-block; padding: 4px 12px; border-radius: 9999px; font-weight: 700; }
+.verified-status { background: #ddf2e3; color: #174c30; }
+.review-status { background: var(--orange); color: var(--ink); }
+.assembly-parts li, .assembly-total { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding-block: 10px; border-bottom: var(--rule); }
+.assembly-parts strong { display: block; }
+.assembly-total { font-size: 20px; }
+.assembly-note { padding: 14px; margin-block: 16px; border-inline-start: 3px solid var(--orange); background: var(--paper); }
+.assembly-note ul { list-style: disc; padding-inline-start: 22px; }
+.wiring-list { list-style: decimal; padding-inline-start: 24px; }
+.wiring-list li { padding-block: 8px; border-bottom: var(--rule); }
+.wiring-list span { display: inline-block; margin-inline-end: 14px; }
+.wiring-list small { display: block; }
+.wiring-policy, .assembly-error { margin-top: 16px; }
+@media (max-width: 720px) { .assembly-inputs { grid-template-columns: minmax(0, 1fr); } }

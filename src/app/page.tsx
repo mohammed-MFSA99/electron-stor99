@@ -16,11 +16,13 @@ import MaintenanceSection from "@/components/sections/MaintenanceSection";
 import FaqSection from "@/components/sections/FaqSection";
 import { StoreProvider, useStore } from "@/context/StoreContext";
 import CatalogSection from "@/components/sections/CatalogSection";
+import AiAssemblerSection from "@/components/sections/AiAssemblerSection";
 import CartDrawer from "@/components/overlays/CartDrawer";
 import ProductModal from "@/components/overlays/ProductModal";
 import StoreDialog from "@/components/overlays/StoreDialog";
 import "./landing.css";
 import "./catalog.css";
+import "./assembler.css";
 
 function LandingPage() {
   const { isCartOpen, isAuthOpen, setIsAuthOpen } = useStore();
@@ -29,9 +31,7 @@ function LandingPage() {
     <main>
       <HeroSection /><VendorMarquee /><HowItWorks />
       <CatalogSection />
-      <section className="band assembler" id="ai-assembler"><div className="wrap">
-        <h2>مساعد تجميع المشاريع</h2><p>قريبًا، اختَر حزمة أو صِف فكرتك لتراجع قطعها وتكلفتها.</p>
-      </div></section>
+      <AiAssemblerSection />
       <PromoBanner /><FeaturesAndProof /><MaintenanceSection /><FaqSection />
     </main>
     <Footer /><FloatingWhatsApp />

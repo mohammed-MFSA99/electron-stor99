@@ -3,7 +3,7 @@
 import { createContext, useContext, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 import { fallbackProducts } from "@/data/fallback-products";
 import { kitItems } from "@/data/site-content";
-import type { CartItem, Product, ProductCategory } from "@/types/elektron";
+import type { AssemblerResponse, CartItem, Product, ProductCategory } from "@/types/elektron";
 
 const cartKey = "elektron:cart";
 const legacyKey = "elektron:starter-kit-count";
@@ -65,6 +65,7 @@ function useStoreState() {
   const items = useMemo(() => decode(snapshot), [snapshot]);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
+  const [pendingProject, setPendingProject] = useState<{ prompt: string; bundle: AssemblerResponse } | null>(null);
   const [isSavedProjectsOpen, setIsSavedProjectsOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const [activeCategory, setActiveCategory] = useState<ProductCategory | "الكل">("الكل");
@@ -87,6 +88,11 @@ function useStoreState() {
     totalCount: items.reduce((sum, item) => sum + item.quantity, 0),
     totalUsd: items.reduce((sum, item) => sum + Math.round(item.product.price_usd * 100) * item.quantity, 0) / 100,
     isCartOpen, setIsCartOpen, isAuthOpen, setIsAuthOpen, selectedProduct, setSelectedProduct,
+    pendingProject,
+    requestProjectSave(prompt: string, bundle: AssemblerResponse) {
+      setPendingProject({ prompt, bundle });
+      setIsAuthOpen(true);
+    },
     isSavedProjectsOpen, setIsSavedProjectsOpen, activeCategory, setActiveCategory, searchQuery, setSearchQuery,
   };
 }
