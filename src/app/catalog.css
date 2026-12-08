@@ -1,0 +1,82 @@
+.catalog-tools, .nav-search, .purchase, .qty, .rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.catalog-tools, .purchase { justify-content: space-between; flex-wrap: wrap; }
+.catalog-tools h2 { margin: 0; }
+.catalog-tools input, .nav-search input {
+  min-width: 0; width: min(100%, 320px); background: var(--canvas); color: var(--ink);
+  border: var(--rule); border-radius: 9999px; padding: 10px 18px;
+}
+.nav-search { padding-block: 8px 16px; }
+.nav-search button { flex-shrink: 0; }
+.result-count { margin-block: 12px 18px; font-size: 14px; }
+.product-card {
+  display: flex; flex-direction: column; min-width: 0; overflow: hidden;
+  background: var(--canvas); border: var(--rule); border-radius: 18px;
+}
+.product-preview { width: 100%; }
+.product-preview:focus-visible { outline-offset: -4px; position: relative; z-index: 1; }
+.product-visual {
+  position: relative; display: grid; place-items: center; isolation: isolate; aspect-ratio: 1;
+  color: var(--visual-ink); background-color: var(--visual-paper);
+  background-image: radial-gradient(circle, #14213d22 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.product-visual > svg { width: 40%; height: 40%; }
+.product-visual img { object-fit: contain; background: var(--canvas); }
+.tone-board { --visual-ink: #35544d; --visual-paper: #e5eeea; }
+.tone-sensor { --visual-ink: #335777; --visual-paper: #e6edf3; }
+.tone-display { --visual-ink: #604b78; --visual-paper: #efeaf2; }
+.tone-resistor { --visual-ink: #795438; --visual-paper: #f4eadc; }
+.tone-power { --visual-ink: #745052; --visual-paper: #f3e7e5; }
+.product-info { padding: 18px; flex: 1; display: flex; flex-direction: column; }
+.product-info h3 button { text-align: start; }
+.category-tag { border: var(--rule); border-radius: 9999px; padding: 2px 10px; font-size: 13px; }
+.rating { gap: 4px; direction: ltr; }
+.rating svg { fill: var(--orange); }
+.product-info dl { margin-block: 4px 18px; font-size: 14px; }
+.product-info dl > div { display: grid; grid-template-columns: 4em 1fr; gap: 6px; padding-block: 4px; }
+.product-info dt { color: #505866; }
+.purchase { margin-top: auto; }
+.purchase button { padding-inline: 15px; }
+.purchase button:disabled { background: var(--paper); cursor: default; }
+.store-dialog {
+  margin: auto; width: min(460px, 94vw); max-height: 90dvh; overflow: auto;
+  background: var(--canvas); color: var(--ink); border: var(--rule); border-radius: 18px;
+  padding: clamp(16px, 3vw, 30px); overscroll-behavior: contain;
+}
+.store-dialog::backdrop { background: rgb(20 33 61 / .45); animation: veil .18s ease-out; }
+body:has(.store-dialog[open]) { overflow: hidden; }
+.dialog-heading { margin-bottom: 18px; }
+.dialog-heading h2 { margin: 0; font-size: clamp(22px, 3vw, 32px); }
+.dialog-heading button, .qty button { width: 40px; height: 40px; display: grid; place-items: center; flex-shrink: 0; }
+.cart-drawer {
+  inset: 0 auto 0 0; margin: 0; width: min(448px, 100%); max-width: 100%; max-height: none;
+  height: 100dvh; border-radius: 0; animation: slide-in .23s ease-out;
+}
+.cart-lines li { padding-block: 12px; border-bottom: var(--rule); }
+.cart-lines h3 { margin-top: 0; }
+.cart-lines p { font-size: 14px; }
+.cart-lines .row { flex-wrap: wrap; }
+.qty { gap: 3px; }
+.qty svg { width: 17px; }
+.cart-checkout { display: grid; gap: 12px; padding-block: 20px; }
+.cart-checkout [role=status]:empty { display: none; }
+.product-modal { width: min(800px, 94vw); }
+.quick-view { display: grid; grid-template-columns: 1fr 1.2fr; gap: 20px; align-items: start; }
+.quick-view .product-visual { border: var(--rule); border-radius: 18px; overflow: hidden; }
+.quick-view table { width: 100%; text-align: start; }
+.quick-view th, .quick-view td { padding: 8px; border-bottom: var(--rule); text-align: start; }
+.safety { margin-block: 18px; background: var(--paper); border-inline-start: 3px solid var(--orange); padding: 12px; }
+@keyframes slide-in { from { transform: translateX(-100%); } }
+@keyframes veil { from { opacity: 0; } }
+@media(max-width: 640px) {
+  .quick-view { grid-template-columns: 1fr; }
+  .quick-view .product-visual { width: min(100%, 250px); margin-inline: auto; }
+  .catalog-tools { align-items: start; flex-direction: column; }
+}
+@media(prefers-reduced-motion: reduce) {
+  .cart-drawer, .store-dialog::backdrop { animation: none; }
+}

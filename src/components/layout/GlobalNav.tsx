@@ -2,15 +2,20 @@ import Image from "next/image";
 import { ChevronDown, Search, ShoppingBag, UserRound } from "lucide-react";
 import { categories } from "@/data/site-content";
 
-type Props = {
-  count: number;
-  onSearch: () => void;
-  onProfile: () => void;
-  onCart: () => void;
-  onCategory: (category: string) => void;
-};
+import { useState } from "react";
+import { useStore } from "@/context/StoreContext";
+import type { ProductCategory } from "@/types/elektron";
 
-export default function GlobalNav({ count, onSearch, onProfile, onCart, onCategory }: Props) {
+function focusSearch(node: HTMLInputElement | null) { node?.focus(); }
+
+export default function GlobalNav() {
+  const { totalCount: count, setIsCartOpen, setIsAuthOpen, setActiveCategory, searchQuery, setSearchQuery } = useStore();
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  function onCategory(category: ProductCategory) {
+    setActiveCategory(category);
+    document.getElementById("catalog")?.scrollIntoView();
+  }
   return <header className="global"><nav className="wrap nav-row" aria-label="التنقل الرئيسي">
     <a href="#top" aria-label="إلكترون، الرئيسية"><Image src="/identity/wordmark-ivory.svg" alt="إلكترون" width={108} height={44} /></a>
     <div className="nav-links"><a href="#catalog">المتجر</a>
@@ -20,9 +25,19 @@ export default function GlobalNav({ count, onSearch, onProfile, onCart, onCatego
       <a href="#how">كيف يعمل؟</a><a href="#maintenance">الصيانة</a>
     </div>
     <div className="nav-actions">
-      <button aria-label="بحث" onClick={onSearch}><Search /></button>
-      <button aria-label="الملف الشخصي" onClick={onProfile}><UserRound /></button>
-      <button aria-label={`السلة، ${count} قطعة`} onClick={onCart}><ShoppingBag /><span className="badge">{count}</span></button>
+      <button aria-label="بحث" aria-expanded={searchOpen} onClick={() => setSearchOpen(!searchOpen)}><Search /></button>
+      <button aria-label="الملف الشخصي" onClick={() => setIsAuthOpen(true)}><UserRound /></button>
+      <button aria-label={`السلة، ${count} قطعة`} onClick={() => setIsCartOpen(true)}><ShoppingBag /><span className="badge">{count}</span></button>
     </div>
-  </nav></header>;
+  </nav>
+    {searchOpen && <form role="search" className="wrap nav-search" onSubmit={event => {
+      event.preventDefault();
+      setSearchOpen(false);
+      document.getElementById("catalog-search")?.focus();
+    }}>
+      <input ref={focusSearch} type="search" aria-label="بحث المتجر"
+        placeholder="اسم القطعة أو الموديل" value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />
+      <button className="pill primary">عرض النتائج</button>
+    </form>}
+  </header>;
 }
