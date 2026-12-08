@@ -1,8 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { fallbackPresets } from "@/data/fallback-presets";
-import { fallbackProducts } from "@/data/fallback-products";
+import { useStore } from "@/context/StoreContext";
+
 import { assemblyTotal } from "@/lib/assembly-parts";
 import type { AssemblerResponse, Preset } from "@/types/elektron";
 import AssemblyResult from "./AssemblyResult";
@@ -11,6 +11,7 @@ const examples = ["نظام ري ذكي بمضخة مياه صغيرة", "شاش
 type Selection = { prompt: string; bundle: AssemblerResponse };
 
 export default function AiAssemblerSection() {
+  const { products, presets } = useStore();
   const [prompt, setPrompt] = useState("");
   const [selected, setSelected] = useState<Selection | null>(null);
   const [presetId, setPresetId] = useState("");
@@ -26,7 +27,7 @@ export default function AiAssemblerSection() {
     setPresetId(preset.id);
     setSelected({
       prompt: preset.prompt,
-      bundle: { ...preset, is_verified_preset: true, needs_review: false, total_usd: assemblyTotal(preset.items, fallbackProducts) },
+      bundle: { ...preset, is_verified_preset: true, needs_review: false, total_usd: assemblyTotal(preset.items, products) },
     });
   }
 
@@ -63,7 +64,7 @@ export default function AiAssemblerSection() {
     <div className="wrap"><h2 id="assembler-title">مساعد تجميع المشاريع</h2>
       <div className="assembly-inputs">
         <div><h3>ابدأ بحزمة معتمدة</h3><p>اختَر مشروعًا لعرض قطعه وتكلفته وخريطة توصيله.</p>
-          <div className="preset-list">{fallbackPresets.map(preset => <button key={preset.id}
+          <div className="preset-list">{presets.map(preset => <button key={preset.id}
             aria-pressed={preset.id === presetId} onClick={() => choosePreset(preset)}>{preset.title}</button>)}</div>
         </div>
         <form onSubmit={assemble}><label htmlFor="project-prompt">أيش ناوي تسوّي؟</label>

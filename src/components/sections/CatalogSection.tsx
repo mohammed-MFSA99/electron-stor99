@@ -1,12 +1,12 @@
 import { categories } from "@/data/site-content";
-import { fallbackProducts } from "@/data/fallback-products";
+
 import { useStore } from "@/context/StoreContext";
 import ProductCard from "./ProductCard";
 
 export default function CatalogSection() {
-  const { activeCategory, setActiveCategory, searchQuery, setSearchQuery } = useStore();
+  const { products: catalog, activeCategory, setActiveCategory, searchQuery, setSearchQuery } = useStore();
   const query = searchQuery.trim().toLowerCase();
-  const products = fallbackProducts.filter(product =>
+  const products = catalog.filter(product =>
     (activeCategory === "الكل" || product.category === activeCategory) &&
     [product.name, product.slug, product.category].some(field => field.toLowerCase().includes(query))
   );

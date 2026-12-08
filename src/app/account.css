@@ -1,0 +1,13 @@
+.account-tabs, .saved-account { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-block: 12px 18px; }
+.account-tabs button { padding: 8px 14px; border-radius: 9999px; }
+.account-tabs button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.account-form, .account-form label { display: grid; gap: 7px; }
+.account-form { gap: 14px; margin-block: 16px; }
+.account-form input { min-width: 0; width: 100%; border: var(--rule); border-radius: 10px; padding: 9px 12px; }
+.account-note, .saved-card { background: var(--paper); padding: 14px; margin-block: 12px; border-radius: 18px; border: var(--rule); }
+.google-auth { width: 100%; }
+.store-dialog button:disabled { opacity: .58; cursor: default; }
+.account-toast { position: fixed; z-index: 6; bottom: 22px; inset-inline-start: 16px; max-width: 85vw; background: var(--ink); color: var(--paper); border: 1px solid var(--paper); border-radius: 18px; padding: 10px 16px; }
+.account-toast button { padding-inline: 10px; }
+.session-dot { position: absolute; inset-inline-end: 6px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: #88d698; }
+.saved-card, .saved-account { overflow-wrap: anywhere; }

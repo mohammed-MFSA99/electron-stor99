@@ -9,7 +9,7 @@ import type { ProductCategory } from "@/types/elektron";
 function focusSearch(node: HTMLInputElement | null) { node?.focus(); }
 
 export default function GlobalNav() {
-  const { totalCount: count, setIsCartOpen, setIsAuthOpen, setActiveCategory, searchQuery, setSearchQuery } = useStore();
+  const { user, setIsSavedProjectsOpen, totalCount: count, setIsCartOpen, setIsAuthOpen, setActiveCategory, searchQuery, setSearchQuery } = useStore();
   const [searchOpen, setSearchOpen] = useState(false);
 
   function onCategory(category: ProductCategory) {
@@ -26,7 +26,7 @@ export default function GlobalNav() {
     </div>
     <div className="nav-actions">
       <button aria-label="بحث" aria-expanded={searchOpen} onClick={() => setSearchOpen(!searchOpen)}><Search /></button>
-      <button aria-label="الملف الشخصي" onClick={() => setIsAuthOpen(true)}><UserRound /></button>
+      <button aria-label="الملف الشخصي" onClick={() => user ? setIsSavedProjectsOpen(true) : setIsAuthOpen(true)}><UserRound />{user && <span className="session-dot" />}</button>
       <button aria-label={`السلة، ${count} قطعة`} onClick={() => setIsCartOpen(true)}><ShoppingBag /><span className="badge">{count}</span></button>
     </div>
   </nav>

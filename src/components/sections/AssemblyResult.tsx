@@ -1,21 +1,22 @@
 import { useState } from "react";
 import { useStore } from "@/context/StoreContext";
-import { fallbackProducts } from "@/data/fallback-products";
-import { resolveAssemblyParts } from "@/lib/assembly-parts";
+import { logOrderDraft } from "@/lib/supabase/log-order";
+import { assemblyTotal, resolveAssemblyParts } from "@/lib/assembly-parts";
 import { buildWhatsAppOrderUrl, formatBomText, usd } from "@/lib/whatsapp";
 import type { AssemblerResponse } from "@/types/elektron";
 
 export default function AssemblyResult({ result, prompt }: { result: AssemblerResponse; prompt: string }) {
-  const { addMultipleItems, setIsCartOpen, requestProjectSave } = useStore();
+  const { products, addMultipleItems, setIsCartOpen, requestProjectSave } = useStore();
   const [feedback, setFeedback] = useState("");
-  const parts = resolveAssemblyParts(result.items, fallbackProducts);
+  const parts = resolveAssemblyParts(result.items, products);
+  const totalUsd = assemblyTotal(result.items, products);
   const available = parts.filter(item => item.product.in_stock);
   const unavailable = parts.filter(item => !item.product.in_stock);
-  const partName = (id: string) => fallbackProducts.find(product => product.id === id)?.name ?? id;
+  const partName = (id: string) => products.find(product => product.id === id)?.name ?? id;
 
   async function copyBom() {
     try {
-      await navigator.clipboard.writeText(formatBomText(available, result.total_usd));
+      await navigator.clipboard.writeText(formatBomText(available, totalUsd));
       setFeedback("تم نسخ قائمة القطع المتوفرة وتكلفتها.");
     } catch { setFeedback("تعذّر النسخ. يمكنك فتح المسودة في واتساب."); }
   }
@@ -34,7 +35,7 @@ export default function AssemblyResult({ result, prompt }: { result: AssemblerRe
       <li key={product.id}><div><strong>{product.name}</strong><p>{role}</p></div>
         <div><bdi>{quantity} × {usd(product.price_usd)}</bdi><strong><bdi>{usd(quantity * product.price_usd)}</bdi></strong></div>
       </li>)}</ul> : <p>لا توجد قطع متوفرة في هذه القائمة.</p>}
-    <div className="assembly-total"><strong>إجمالي القطع المتوفرة</strong><b dir="ltr">{usd(result.total_usd)}</b></div>
+    <div className="assembly-total"><strong>إجمالي القطع المتوفرة</strong><b dir="ltr">{usd(totalUsd)}</b></div>
     {unavailable.length > 0 && <aside className="assembly-note"><strong>نفدت من المخزون</strong>
       {unavailable.map(({product, quantity}) => <p key={product.id}>{product.name} × {quantity}</p>)}</aside>}
     {result.special_items.length > 0 && <aside className="assembly-note"><strong>غير متوفر في الكتالوج — طلب خاص</strong>
@@ -49,8 +50,8 @@ export default function AssemblyResult({ result, prompt }: { result: AssemblerRe
     <div className="assembly-actions">
       <button className="pill primary" disabled={!available.length} onClick={() => { addMultipleItems(available); setIsCartOpen(true); }}>أضف القطع المتوفرة للسلة</button>
       <button className="pill outline" disabled={!available.length} onClick={copyBom}>نسخ قائمة القطع (BOM)</button>
-      {available.length > 0 && <a className="pill outline" href={buildWhatsAppOrderUrl(available, result.total_usd)} target="_blank" rel="noopener noreferrer">افتح مسودة واتساب</a>}
-      <button className="pill outline" onClick={() => requestProjectSave(prompt, result)}>حفظ المشروع</button>
+      {available.length > 0 && <a className="pill outline" onClick={() => { void logOrderDraft(available, totalUsd).catch(() => setFeedback("تعذّر تسجيل المسودة. أكّد طلبك في واتساب.")); }} href={buildWhatsAppOrderUrl(available, totalUsd)} target="_blank" rel="noopener noreferrer">افتح مسودة واتساب</a>}
+      <button className="pill outline" onClick={() => requestProjectSave(prompt, { ...result, total_usd: totalUsd })}>حفظ المشروع</button>
     </div>
     <p role="status">{feedback}</p>
   </article>;

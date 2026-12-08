@@ -1,6 +1,6 @@
 import { GoogleGenAI } from "@google/genai";
 import { z } from "zod";
-import { fallbackProducts } from "@/data/fallback-products";
+import { getCatalogProducts } from "@/lib/catalog-data";
 import { rawAssemblySchema, validateAndNormalizeAssembly } from "@/lib/assembler-schema";
 
 const requestSchema = z.strictObject({ prompt: z.string().trim().min(3).max(500) });
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
     return Response.json({ error: "يحتاج المساعد إلى إعداد مفتاح Gemini. يمكنك اختيار إحدى الحزم المعتمدة الآن." }, { status: 503 });
   }
 
-  const catalog = fallbackProducts;
+  const catalog = await getCatalogProducts();
   const context = catalog.map(({ id, name, category, price_usd, specs, safety_note, in_stock }) =>
     ({ id, name, category, price_usd, specs, safety_note, in_stock }));
   try {
