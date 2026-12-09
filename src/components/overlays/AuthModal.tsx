@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from "react";
 import { useStore } from "@/context/StoreContext";
 import { getBrowserClient } from "@/lib/supabase/client";
+import { getSupabaseConfig } from "@/lib/supabase/config";
 import StoreDialog from "./StoreDialog";
 
 export default function AuthModal() {
@@ -31,9 +32,20 @@ export default function AuthModal() {
   }
 
   async function googleAuth() {
-    if (!client || busy) return;
+    const config = getSupabaseConfig();
+    if (!client || !config || busy) return;
     setBusy(true);
+    setMessage("");
     try {
+      const settings = await fetch(config.url + "/auth/v1/settings", {
+        headers: { apikey: config.key }, cache: "no-store", signal: AbortSignal.timeout(8000),
+      });
+      if (!settings.ok) throw new Error("Auth settings unavailable");
+      if (!(await settings.json()).external?.google) {
+        setMessage("تسجيل الدخول بحساب Google غير مفعّل حاليًا. يمكنك الدخول بالبريد الإلكتروني أو إنشاء حساب.");
+        setBusy(false);
+        return;
+      }
       const { error } = await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo: location.origin + "/auth/callback" } });
       if (error) throw error;
     } catch { setMessage("تعذّر فتح تسجيل الدخول باستخدام Google."); setBusy(false); }

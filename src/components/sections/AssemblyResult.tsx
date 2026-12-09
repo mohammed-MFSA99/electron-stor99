@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/context/StoreContext";
 import { logOrderDraft } from "@/lib/supabase/log-order";
 import { assemblyTotal, resolveAssemblyParts } from "@/lib/assembly-parts";
@@ -8,6 +8,8 @@ import type { AssemblerResponse } from "@/types/elektron";
 export default function AssemblyResult({ result, prompt }: { result: AssemblerResponse; prompt: string }) {
   const { products, addMultipleItems, setIsCartOpen, requestProjectSave } = useStore();
   const [feedback, setFeedback] = useState("");
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => { heading.current?.focus(); }, [result]);
   const parts = resolveAssemblyParts(result.items, products);
   const totalUsd = assemblyTotal(result.items, products);
   const available = parts.filter(item => item.product.in_stock);
@@ -26,7 +28,7 @@ export default function AssemblyResult({ result, prompt }: { result: AssemblerRe
       <span className={result.is_verified_preset ? "verified-status" : "review-status"}>
         {result.is_verified_preset ? "حزمة مراجعة ومعتمدة" : "يحتاج إلى مراجعة"}
       </span>
-      <h3>{result.title}</h3><p>{result.summary}</p>
+      <h3 ref={heading} tabIndex={-1}>{result.title}</h3><p>{result.summary}</p>
     </header>
     {result.clarification_question && <aside className="assembly-note"><strong>نحتاج توضيحًا</strong>
       <p>{result.clarification_question}</p><small>أضف التفاصيل إلى وصف المشروع وأعد التجميع.</small></aside>}

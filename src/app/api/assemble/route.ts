@@ -1,4 +1,4 @@
-import { GoogleGenAI } from "@google/genai";
+import { ApiError, GoogleGenAI } from "@google/genai";
 import { z } from "zod";
 import { getCatalogProducts } from "@/lib/catalog-data";
 import { rawAssemblySchema, validateAndNormalizeAssembly } from "@/lib/assembler-schema";
@@ -21,7 +21,7 @@ export async function POST(request: Request) {
   try {
     const ai = new GoogleGenAI({ apiKey });
     const result = await ai.models.generateContent({
-      model: "gemini-2.5-flash",
+      model: process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite",
       contents: input.data.prompt,
       config: {
         abortSignal: request.signal,
@@ -39,7 +39,13 @@ export async function POST(request: Request) {
       },
     });
     return Response.json(validateAndNormalizeAssembly(JSON.parse(result.text ?? ""), catalog));
-  } catch {
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) {
+      return Response.json({ error: "نموذج Gemini المحدد غير متاح لهذا الحساب. يمكنك استخدام الحزم المعتمدة إلى حين تحديث إعدادات المساعد." }, { status: 503 });
+    }
+    if (error instanceof ApiError && error.status === 429) {
+      return Response.json({ error: "بلغ المساعد حدّ الطلبات المتاح. حاول لاحقًا أو اختر حزمة معتمدة." }, { status: 429 });
+    }
     return Response.json({ error: "تعذّر تجهيز اقتراح موثوق الآن. أعد المحاولة أو اختر حزمة معتمدة." }, { status: 502 });
   }
 }

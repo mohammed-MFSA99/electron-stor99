@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/context/StoreContext";
 
 import { assemblyTotal } from "@/lib/assembly-parts";
@@ -31,9 +31,8 @@ export default function AiAssemblerSection() {
     });
   }
 
-  async function assemble(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const description = prompt.trim();
+  async function assemble(idea: string) {
+    const description = idea.trim();
     if (description.length < 3 || description.length > 500) {
       setError("اكتب وصفًا من ٣ إلى ٥٠٠ حرف."); return;
     }
@@ -67,14 +66,17 @@ export default function AiAssemblerSection() {
           <div className="preset-list">{presets.map(preset => <button key={preset.id}
             aria-pressed={preset.id === presetId} onClick={() => choosePreset(preset)}>{preset.title}</button>)}</div>
         </div>
-        <form onSubmit={assemble}><label htmlFor="project-prompt">أيش ناوي تسوّي؟</label>
+        <div role="group" aria-labelledby="project-prompt-label"><label id="project-prompt-label" htmlFor="project-prompt">أيش ناوي تسوّي؟</label>
           <textarea id="project-prompt" value={prompt} onChange={e => setPrompt(e.target.value)} minLength={3} maxLength={500} required
             placeholder="صِف الفكرة، واللوحة وجهد التغذية إذا تعرفهما." rows={3} />
-          <div className="example-chips">{examples.map(example => <button key={example} type="button" onClick={() => setPrompt(example)}>{example}</button>)}</div>
-          <button className="pill primary" disabled={busy}>{busy ? "جارٍ تجميع القطع…" : "جمّع قطع مشروعي"}</button>
+          <div className="example-chips">{examples.map(example => <button key={example} type="button" disabled={busy} onClick={() => {
+            setPrompt(example);
+            void assemble(example);
+          }}>{example}</button>)}</div>
+          <button type="button" className="pill primary" disabled={busy} onClick={() => void assemble(prompt)}>{busy ? "جارٍ تجميع القطع…" : "جمّع قطع مشروعي"}</button>
           <span role="status" className="sr-only">{busy ? "جارٍ تجميع القطع" : ""}</span>
           {error && <p className="assembly-error" role="alert">{error}</p>}
-        </form>
+        </div>
       </div>
       {selected && <AssemblyResult key={presetId || selected.prompt} result={selected.bundle} prompt={selected.prompt} />}
     </div>
