@@ -19,6 +19,7 @@ export default function AiAssemblerSection() {
   const [presetId, setPresetId] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [bgSrc, setBgSrc] = useState("/images/ai-assembler-bg.jpg");
   const pending = useRef<AbortController | null>(null);
   useEffect(() => () => pending.current?.abort(), []);
 
@@ -50,7 +51,7 @@ export default function AiAssemblerSection() {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt: description }), signal: controller.signal,
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(data.error || "تعذّر تجهيز الاقتراح.");
       if (!controller.signal.aborted) setSelected({ prompt: description, bundle: data });
     } catch (cause) {
@@ -61,8 +62,22 @@ export default function AiAssemblerSection() {
     }
   }
 
-  return <section className="band assembler project-lab" id="ai-assembler" aria-labelledby="assembler-title">
-    <div className="wrap"><h2 id="assembler-title">مساعد تجميع المشاريع</h2>
+  return <section className="band assembler project-lab relative overflow-hidden" id="ai-assembler" aria-labelledby="assembler-title">
+    <Image
+      src={bgSrc}
+      alt=""
+      fill
+      unoptimized
+      sizes="100vw"
+      aria-hidden="true"
+      onError={() => setBgSrc("/identity/project.webp")}
+      className="object-cover opacity-20 -z-20 pointer-events-none"
+    />
+    <div
+      aria-hidden="true"
+      className="absolute inset-0 -z-10 pointer-events-none bg-gradient-to-b from-[#14213D]/95 via-[#14213D]/85 to-[#14213D]/95"
+    />
+    <div className="wrap relative z-10"><h2 id="assembler-title">مساعد تجميع المشاريع</h2>
       <div className="project-photo" role="img" aria-label="مشروع تجريبي بلوحة أردوينو" /><div className="assembly-inputs">
         <div><h3>مشاريع جاهزة</h3><p>اختَر مشروعًا لعرض قطعه وتكلفته وخريطة توصيله.</p>
           <div className="preset-list">{presets.map(preset => <button key={preset.id}

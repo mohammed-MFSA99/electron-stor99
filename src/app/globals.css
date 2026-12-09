@@ -46,8 +46,42 @@ body {
   color: var(--ink);
 }
 
+@keyframes kenBurns {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+.hero-ken-burns {
+  animation: kenBurns 6.5s ease-out forwards;
+}
+
+.card-hover {
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (hover: hover) {
+  .card-hover:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 107, 26, 0.55);
+    box-shadow: 0 12px 28px -10px rgba(20, 33, 61, 0.14);
+  }
+}
+
+.marquee:hover .marquee-track,
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .hero-ken-burns {
+    animation: none;
   }
 }

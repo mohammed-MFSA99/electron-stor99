@@ -14,8 +14,30 @@ export default function CatalogSection() {
   return <section id="catalog" aria-labelledby="catalog-title">
     <div className="band paper"><div className="wrap">
       <div className="catalog-tools"><h2 id="catalog-title">المنتجات</h2>
-        <div className="search-box"><Search size={18} aria-hidden="true" /><input id="catalog-search" type="search" aria-label="البحث في الكتالوج" placeholder="اسم القطعة أو الموديل، مثل ESP32"
-          value={searchQuery} onChange={e => setSearchQuery(e.target.value)} />{searchQuery && <button aria-label="مسح البحث" onClick={() => setSearchQuery("")}>×</button>}</div></div>
+        <div className="relative flex items-center w-full max-w-md h-11 rounded-full border border-[#14213D]/30 bg-white px-4 gap-2.5 transition-colors focus-within:border-[#14213D] focus-within:ring-2 focus-within:ring-[#14213D]/15">
+          <Search size={18} aria-hidden="true" className="shrink-0 text-[#14213D]/60" />
+          <input
+            id="catalog-search"
+            type="search"
+            autoComplete="off"
+            aria-label="البحث في الكتالوج"
+            placeholder="اسم القطعة أو الموديل، مثل ESP32"
+            value={searchQuery}
+            onChange={e => setSearchQuery(e.target.value)}
+            className="w-full flex-1 min-w-0 appearance-none [&::-webkit-search-cancel-button]:appearance-none border-0 bg-transparent p-0 text-sm text-[#14213D] placeholder:text-[#14213D]/50 shadow-none rounded-none focus:outline-none focus:ring-0"
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              aria-label="مسح البحث"
+              onClick={() => setSearchQuery("")}
+              className="shrink-0 w-7 h-7 grid place-items-center rounded-full text-[#14213D]/60 hover:text-[#14213D] hover:bg-[#14213D]/10 transition-colors"
+            >
+              ×
+            </button>
+          )}
+        </div>
+      </div>
           <div className="category-bar"><div className="chips">
       {(["الكل", ...categories] as const).map(c => <button key={c} className="pill outline"
         aria-pressed={activeCategory === c} onClick={() => setActiveCategory(c)}>{c}</button>)}

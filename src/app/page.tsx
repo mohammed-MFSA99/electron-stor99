@@ -9,5 +9,5 @@ async function Store() {
 }
 
 export default function Home() {
-  return <Suspense fallback={<p role="status">جارٍ تحميل المتجر…</p>}><Store /></Suspense>;
+  return <Suspense fallback={<p role="status" className="pt-24 text-center">جارٍ تحميل المتجر…</p>}><Store /></Suspense>;
 }
