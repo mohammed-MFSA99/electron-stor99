@@ -12,7 +12,7 @@ button, summary { cursor: pointer; }
 summary { list-style: none; }
 summary::-webkit-details-marker { display: none; }
 :where(a, button, summary, input):focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-section[id], #how { scroll-margin-block-start: 68px; }
+section[id], #how { scroll-margin-block-start: 82px; }
 .row, .actions, .pill, .nav-row, .nav-links, .nav-actions, .chips { display: flex; align-items: center; gap: 16px; }
 .row, .nav-row { justify-content: space-between; }
 .pill { display: inline-flex; justify-content: center; border-radius: 9999px; min-height: 46px; padding: 8px 23px; font-weight: 700; gap: 9px; }
@@ -22,7 +22,7 @@ section[id], #how { scroll-margin-block-start: 68px; }
 .ticker p { height: 30px; line-height: 30px; }
 .ticker-track { animation: ticker 12s infinite; }
 @keyframes ticker { 0%,26% { transform: translateY(0); } 33%,59% { transform: translateY(-30px); } 66%,92% { transform: translateY(-60px); } 100% { transform: translateY(-90px); } }
-.global { position: relative; z-index: 5; }
+.global { position: sticky; top: 0; z-index: 5; }
 .nav-row { min-height: 70px; }
 .nav-links { gap: clamp(12px,3vw,40px); }
 .nav-actions { gap: 4px; }
@@ -87,6 +87,7 @@ footer { border-top: var(--rule); }
 .panel::backdrop { background: rgb(20 33 61 / .4); }
 @media(max-width: 800px) { .four { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media(max-width: 720px) {
+  section[id], #how { scroll-margin-block-start: 108px; }
   .split, .faq, .three { grid-template-columns: 1fr; }
   .nav-row { flex-wrap: wrap; padding-block: 8px; gap: 5px; }
   .nav-row img { width: 87px; }

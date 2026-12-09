@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { motion, useReducedMotion } from "motion/react";
 import { PackagePlus } from "lucide-react";
 import { resolveAssemblyParts } from "@/lib/assembly-parts";
@@ -15,7 +16,7 @@ export default function PromoBanner() {
   }
   const reduced = useReducedMotion();
   return <section id="starter-kit" className="band paper"><div className="wrap card promo"><div>
-    <h2>{kit.title}</h2><p>{kit.description}</p></div><div className="buy"><strong dir="ltr">${price.toFixed(2)} USD</strong>
+    <div className="preset-parts">{kitItems.map(({product}) => <Image key={product.id} src={product.image_url} width={64} height={64} alt={product.name} />)}</div><h2>{kit.title}</h2><p>{kit.description}</p></div><div className="buy"><strong dir="ltr">${price.toFixed(2)} USD</strong>
     <motion.button whileTap={reduced ? undefined : { scale: 0.97 }} className="pill primary" disabled={!recipe.length || kitItems.length !== recipe.length} onClick={onAddStarterKit}><PackagePlus size={20} />أضف الباقة للسلة</motion.button></div>
   </div></section>;
 }

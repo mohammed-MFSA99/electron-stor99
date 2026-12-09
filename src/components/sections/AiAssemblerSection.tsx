@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/context/StoreContext";
 
+import Image from "next/image";
+import { usd } from "@/lib/whatsapp";
 import { assemblyTotal } from "@/lib/assembly-parts";
 import type { AssemblerResponse, Preset } from "@/types/elektron";
 import AssemblyResult from "./AssemblyResult";
@@ -61,20 +63,20 @@ export default function AiAssemblerSection() {
 
   return <section className="band assembler project-lab" id="ai-assembler" aria-labelledby="assembler-title">
     <div className="wrap"><h2 id="assembler-title">مساعد تجميع المشاريع</h2>
-      <div className="assembly-inputs">
-        <div><h3>ابدأ بحزمة معتمدة</h3><p>اختَر مشروعًا لعرض قطعه وتكلفته وخريطة توصيله.</p>
+      <div className="project-photo" role="img" aria-label="مشروع تجريبي بلوحة أردوينو" /><div className="assembly-inputs">
+        <div><h3>مشاريع جاهزة</h3><p>اختَر مشروعًا لعرض قطعه وتكلفته وخريطة توصيله.</p>
           <div className="preset-list">{presets.map(preset => <button key={preset.id}
-            aria-pressed={preset.id === presetId} onClick={() => choosePreset(preset)}>{preset.title}</button>)}</div>
+            aria-pressed={preset.id === presetId} onClick={() => choosePreset(preset)}><span className="preset-parts" aria-hidden="true">{preset.items.slice(0, 3).map(item => { const part = products.find(p => p.id === item.product_id); return part && <Image key={part.id} src={part.image_url} width={54} height={54} alt="" />; })}</span><strong>{preset.title}</strong><small>{preset.level} · <bdi>{usd(assemblyTotal(preset.items, products))}</bdi></small><span>استعرض المشروع ←</span></button>)}</div>
         </div>
         <div role="group" aria-labelledby="project-prompt-label"><label id="project-prompt-label" htmlFor="project-prompt">أيش ناوي تسوّي؟</label>
           <textarea id="project-prompt" value={prompt} onChange={e => setPrompt(e.target.value)} minLength={3} maxLength={500} required
             placeholder="صِف الفكرة، واللوحة وجهد التغذية إذا تعرفهما." rows={3} />
-          <div className="example-chips">{examples.map(example => <button key={example} type="button" disabled={busy} onClick={() => {
+          <div className="example-chips">{examples.map(example => <button key={example} type="button" aria-pressed={prompt === example} disabled={busy} onClick={() => {
             setPrompt(example);
             void assemble(example);
           }}>{example}</button>)}</div>
-          <button type="button" className="pill primary" disabled={busy} onClick={() => void assemble(prompt)}>{busy ? "جارٍ تجميع القطع…" : "جمّع قطع مشروعي"}</button>
-          <span role="status" className="sr-only">{busy ? "جارٍ تجميع القطع" : ""}</span>
+          <button type="button" className="pill primary" disabled={busy} onClick={() => void assemble(prompt)}>{busy ? "جارٍ تجهيز قائمة القطع…" : "جمّع قطع مشروعي"}</button>
+          <span role="status" className="sr-only">{busy ? "جارٍ تجهيز قائمة القطع" : ""}</span>
           {error && <p className="assembly-error" role="alert">{error}</p>}
         </div>
       </div>

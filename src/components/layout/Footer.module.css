@@ -1,0 +1,45 @@
+.footer { background: var(--ink); color: var(--paper); }
+.payments { background: var(--paper); padding-block: clamp(24px, 4vw, 48px); }
+.columns {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  grid-template-areas: "brand links contact";
+  gap: clamp(24px, 5vw, 76px);
+
+}
+
+.columns h3 { margin: 0 0 10px; }
+.brand { grid-area: brand; }
+.brand p { max-width: 38ch; margin-block: 14px; }
+.brand > a { display: inline-flex; }
+.social { display: flex; flex-wrap: wrap; gap: 7px; }
+.social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #ffffff55;
+  border-radius: 50%;
+  background: transparent;
+}
+.social a:is(:hover, :focus-visible) { background: var(--paper); color: var(--ink); }
+.links { grid-area: links; }
+.contact { grid-area: contact; font-style: normal; }
+.links a, .contact a {
+  display: flex;
+  width: fit-content;
+  min-height: 40px;
+  gap: 10px;
+  align-items: center;
+}
+.links a:is(:hover, :focus-visible), .contact a:is(:hover, :focus-visible) {
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-underline-offset: 5px;
+}
+.locations { display: flex; gap: 10px; line-height: 1.9; margin-top: 6px; }
+.locations svg { margin-block-start: 6px; }
+@media (max-width: 640px) {
+  .columns { grid-template-columns: 1fr; grid-template-areas: "brand" "contact" "links"; }
+}

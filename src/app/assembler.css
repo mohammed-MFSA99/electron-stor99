@@ -27,3 +27,4 @@
 .wiring-list small { display: block; }
 .wiring-policy, .assembly-error { margin-top: 16px; }
 @media (max-width: 720px) { .assembly-inputs { grid-template-columns: minmax(0, 1fr); } }
+.preset-list button { border-radius: 18px; padding: 16px; } .preset-parts { display: flex; gap: 8px; flex-wrap: wrap; margin-block-end: 8px; } .preset-parts img { object-fit: contain; background: white; border-radius: 8px; } @media(max-width:720px){.assembly-inputs > [role=group]{order:-1}.project-photo{height:90px}}

@@ -9,8 +9,6 @@
   --logo-size: 72px;
   grid-template-columns: 1fr auto;
   align-items: center;
-  border-block-start: var(--rule);
-  padding-block-start: 20px;
 }
 
 .footer h3 { margin: 0; }

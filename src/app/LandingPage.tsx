@@ -2,9 +2,7 @@
 
 
 
-import VerticalTicker from "@/components/layout/VerticalTicker";
 import GlobalNav from "@/components/layout/GlobalNav";
-import FrostedSubNav from "@/components/layout/FrostedSubNav";
 import Footer from "@/components/layout/Footer";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import HeroSection from "@/components/sections/HeroSection";
@@ -29,10 +27,10 @@ import "./account.css";
 export default function LandingPage() {
   const { isCartOpen, isAuthOpen, isSavedProjectsOpen, user, notice, setNotice } = useStore();
   return <div id="top">
-    <VerticalTicker /><GlobalNav /><FrostedSubNav />
+    <GlobalNav />
     <main>
-      <HeroSection /><VendorMarquee /><HowItWorks />
-      <CatalogSection />
+      <HeroSection /><HowItWorks />
+      <CatalogSection /><VendorMarquee />
       <AiAssemblerSection />
       <PromoBanner /><FeaturesAndProof /><MaintenanceSection /><FaqSection />
     </main>
