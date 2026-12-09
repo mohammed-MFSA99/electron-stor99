@@ -1,6 +1,18 @@
 import { fallbackPresets } from "./fallback-presets";
 import { fallbackProducts } from "./fallback-products";
 
+export const PAYMENT_METHODS = [
+  { name: "مصرف الكريمي للتمويل الأصغر الإسلامي", logo: "/payments/alkuraimi.png" },
+  { name: "بنك القطيبي الإسلامي", logo: "/payments/qutaibi.png" },
+  { name: "بنك البسيري الدولي", logo: "/payments/albasiri.png" },
+  { name: "بنك بن دول للتمويل الأصغر الإسلامي", logo: "/payments/bin-dowal.png" },
+] as const;
+
+export const paymentNotes = {
+  footer: "بعد إرسال مسودة الطلب، نؤكّد معك عبر واتساب تفاصيل التحويل البنكي بالدولار أو ما يعادله.",
+  cart: "متاح التحويل عبر الكريمي، القطيبي، البسيري، وبن دول — تُرسل بيانات الحساب بعد تأكيد الطلب في واتساب",
+};
+
 export const announcements = ["أسعار القطع بالدولار الأمريكي ($)", "جمّع قطع مشروعك مجانًا مع مساعد إلكترون", "أكّد طلب القطع أو استفسر عن الصيانة عبر واتساب"];
 export const vendors = ["Arduino", "Espressif / ESP32", "Raspberry Pi", "STMicroelectronics", "Texas Instruments", "Mean Well"];
 export const categories = [...new Set(fallbackProducts.map(product => product.category))];

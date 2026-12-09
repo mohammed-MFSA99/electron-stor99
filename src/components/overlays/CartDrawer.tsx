@@ -4,6 +4,7 @@ import { useStore } from "@/context/StoreContext";
 import { buildWhatsAppOrderUrl, formatBomText, usd } from "@/lib/whatsapp";
 import StoreDialog from "./StoreDialog";
 import { logOrderDraft } from "@/lib/supabase/log-order";
+import BankTransferStrip from "@/components/layout/BankTransferStrip";
 
 export default function CartDrawer() {
   const { items, totalUsd, setIsCartOpen, removeItem, updateQuantity } = useStore();
@@ -28,6 +29,7 @@ export default function CartDrawer() {
       <div className="cart-checkout"><div className="row"><strong>الإجمالي</strong><strong dir="ltr">{usd(totalUsd)}</strong></div>
         <button className="pill outline" onClick={copyBom}>نسخ قائمة القطع والتكلفة (BOM)</button>
         <span role="status">{feedback}</span>
+        <BankTransferStrip compact />
         <a className="pill primary" target="_blank" rel="noopener noreferrer"
           onClick={() => { void logOrderDraft(items, totalUsd).catch(() => setFeedback("تعذّر تسجيل المسودة لدى المتجر. أكّد طلبك في واتساب.")); }}
           href={buildWhatsAppOrderUrl(items, totalUsd)}>تأكيد الطلب عبر واتساب</a>

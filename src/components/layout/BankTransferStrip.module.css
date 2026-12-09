@@ -1,0 +1,50 @@
+.footer, .compact {
+  display: grid;
+  gap: 10px;
+  color: var(--ink);
+  min-width: 0;
+}
+
+.footer {
+  --logo-size: 72px;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  border-block-start: var(--rule);
+  padding-block-start: 20px;
+}
+
+.footer h3 { margin: 0; }
+.footer p { grid-column: 1 / -1; }
+
+.compact {
+  --logo-size: 52px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: 14px;
+}
+
+.logos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.logos li {
+  position: relative;
+  width: var(--logo-size);
+  aspect-ratio: 1;
+  border: var(--rule);
+  border-radius: 12px;
+  background: var(--canvas);
+}
+
+.logos img {
+  padding: 4px;
+  object-fit: contain;
+  border-radius: inherit;
+}
+
+@media (max-width: 640px) {
+  .footer { grid-template-columns: minmax(0, 1fr); }
+}
