@@ -56,7 +56,7 @@ revoke all privileges on public.products, public.presets, public.saved_projects,
   from public, anon, authenticated;
 grant select on public.products, public.presets to anon, authenticated;
 grant select, insert, update, delete on public.saved_projects to authenticated;
-grant insert on public.orders to anon, authenticated;
+grant insert on public.orders to authenticated;
 grant select on public.orders to authenticated;
 
 drop policy if exists catalog_read on public.products;
@@ -70,7 +70,6 @@ create policy own_projects on public.saved_projects for all to authenticated
   with check ((select auth.uid()) = user_id);
 
 drop policy if exists guest_order on public.orders;
-create policy guest_order on public.orders for insert to anon with check (user_id is null);
 drop policy if exists own_order_insert on public.orders;
 create policy own_order_insert on public.orders for insert to authenticated
   with check ((select auth.uid()) = user_id);

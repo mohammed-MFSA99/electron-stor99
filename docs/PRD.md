@@ -21,11 +21,12 @@
 2. **Hybrid AI Project Assembler (`/api/assemble`):**
    - **Verified Presets:** Instant zero-latency loading for curated starter projects, bundled with an approved **`wiring_map`**.
    - **Free-Text Prompt:** Server-side Route Handler passing the 20 catalog items as context and enforcing a **strict JSON Schema**. Must select **only** existing catalog IDs (zero hallucinated parts), clearly flag missing/unavailable parts, display a `"يحتاج إلى مراجعة"` review badge, and **never** auto-generate wiring maps for unverified free-text projects.
-3. **Guest-First Cart & WhatsApp Draft (`wa.me`):**
-   - Slide-over drawer from the **left** (end edge in `RTL`), persisted in `localStorage`, supporting quantity `+ / -`, USD total calculation, `"نسخ قائمة القطع والتكلفة (BOM)"`, and `"تأكيد الطلب عبر واتساب"` (which also logs the draft in the `orders` table).
+3. **Guest Cart & Authenticated WhatsApp Checkout (`wa.me`):**
+   - Slide-over drawer from the **left** (end edge in `RTL`), persisted in `localStorage`, supporting quantity `+ / -`, USD total calculation, and `"نسخ قائمة القطع والتكلفة (BOM)"`.
+   - Confirming a WhatsApp order from the cart or a project requires sign-in. After sign-in, users review the original cart or project items. Confirmation records a draft in `public.orders` with the signed-in user's ID and opens WhatsApp.
 4. **Lazy Auth & Saved Projects:**
-   - Browsing, AI assembly, and WhatsApp checkout require **no login**.
-   - `AuthModal` (Google OAuth + Email/Password) triggers **only** when clicking the header Profile icon or `"حفظ المشروع"`. Authenticated users can save and reload project bundles via `SavedProjectsDrawer`.
+   - Guests can browse the catalog, generate AI projects, and add parts to the cart.
+   - `AuthModal` (Google OAuth + Email/Password) prompts guests when they access the header Profile icon, select `"حفظ المشروع"`, or confirm a WhatsApp order. Authenticated users can save and reload project bundles via `SavedProjectsDrawer`.
 5. **Simple Maintenance Section:**
    - Two-column informational showcase for home battery chargers, inverters, and electronic board repairs with direct phone numbers and a WhatsApp CTA button (no ticketing system).
 

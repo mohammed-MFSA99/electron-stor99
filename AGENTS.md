@@ -13,8 +13,8 @@
 
 ## Store
 - Show explicit USD ($) prices and calculate line totals and the BOM total from catalog prices and quantities.
-- Allow guests to browse, assemble, and check out via a WhatsApp order draft using "تأكيد الطلب عبر واتساب".
-- Trigger lazy authentication only for profile access or "حفظ المشروع". Support Google and email/password.
+- Allow guests to browse the catalog, generate AI projects, and add parts to the cart.
+- Require sign-in for profile access, "حفظ المشروع", and WhatsApp order confirmation from the cart or a project. Log each order draft with the signed-in user's ID. Support Google and email/password.
 
 <!-- BEGIN:nextjs-agent-rules -->
 
