@@ -15,17 +15,20 @@ export async function POST(request: Request) {
     return Response.json({ error: "يحتاج المساعد إلى إعداد مفتاح Gemini. يمكنك اختيار إحدى الحزم المعتمدة الآن." }, { status: 503 });
   }
 
-  const catalog = await getCatalogProducts();
-  const context = catalog.map(({ id, name, category, price_usd, specs, safety_note, in_stock }) =>
-    ({ id, name, category, price_usd, specs, safety_note, in_stock }));
+  let stage: "catalog" | "provider" | "response" = "catalog";
+  let deadline: AbortSignal | undefined;
   try {
+    const catalog = await getCatalogProducts();
+    const context = catalog.map(({ id, name, category, price_usd, specs, safety_note, in_stock }) =>
+      ({ id, name, category, price_usd, specs, safety_note, in_stock }));
+    stage = "provider";
+    deadline = AbortSignal.timeout(35000);
     const ai = new GoogleGenAI({ apiKey });
     const result = await ai.models.generateContent({
       model: process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite",
       contents: input.data.prompt,
       config: {
-        abortSignal: request.signal,
-        httpOptions: { timeout: 35000 },
+        abortSignal: AbortSignal.any([request.signal, deadline]),
         responseMimeType: "application/json",
         responseJsonSchema: z.toJSONSchema(rawAssemblySchema, { target: "draft-7" }),
         systemInstruction: [
@@ -38,8 +41,25 @@ export async function POST(request: Request) {
         ].join("\n"),
       },
     });
+    stage = "response";
     return Response.json(validateAndNormalizeAssembly(JSON.parse(result.text ?? ""), catalog));
   } catch (error) {
+    if (stage === "catalog") {
+      return Response.json({ error: "تعذّر تحميل كتالوج القطع لتجميع المشروع. أعد المحاولة." }, { status: 503 });
+    }
+    if (stage === "response") {
+      const message = error instanceof SyntaxError
+        ? "أعاد المساعد ردًا غير قابل للقراءة. أعد توليد قائمة القطع."
+        : "قائمة القطع التي أعادها المساعد لا تطابق بيانات المشروع المطلوبة. أعد المحاولة.";
+      return Response.json({ error: message }, { status: 502 });
+    }
+    if (deadline?.aborted || (error instanceof ApiError && [408, 504].includes(error.status))) {
+      return Response.json({ error: "انتهت مهلة الاتصال بمساعد Gemini. أعد المحاولة." }, { status: 504 });
+    }
+    if (error instanceof ApiError && ([401, 403].includes(error.status) ||
+      (error.status === 400 && /API_KEY_INVALID|API key not valid/i.test(error.message)))) {
+      return Response.json({ error: "رفض Gemini مفتاح خدمة المتجر أو صلاحياته. يمكنك اختيار حزمة معتمدة حاليًا." }, { status: 503 });
+    }
     if (error instanceof ApiError && error.status === 404) {
       return Response.json({ error: "نموذج Gemini المحدد غير متاح لهذا الحساب. يمكنك استخدام الحزم المعتمدة إلى حين تحديث إعدادات المساعد." }, { status: 503 });
     }

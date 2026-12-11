@@ -16,6 +16,7 @@ import { useStore } from "@/context/StoreContext";
 import CatalogSection from "@/components/sections/CatalogSection";
 import AiAssemblerSection from "@/components/sections/AiAssemblerSection";
 import CartDrawer from "@/components/overlays/CartDrawer";
+import ProjectOrderReview from "@/components/overlays/ProjectOrderReview";
 import ProductModal from "@/components/overlays/ProductModal";
 import AuthModal from "@/components/overlays/AuthModal";
 import SavedProjectsDrawer from "@/components/overlays/SavedProjectsDrawer";
@@ -37,6 +38,7 @@ export default function LandingPage() {
     <Footer /><FloatingWhatsApp />
     <ProductModal />
     {isCartOpen && <CartDrawer />}
+    <ProjectOrderReview />
     {isAuthOpen && <AuthModal />}
     {user && isSavedProjectsOpen && <SavedProjectsDrawer />}
     {notice && <aside role="status" className="account-toast">{notice} <button aria-label="إغلاق التنبيه" onClick={() => setNotice("")}>×</button></aside>}

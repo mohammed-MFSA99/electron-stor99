@@ -4,10 +4,9 @@ import { assemblyTotal } from "./assembly-parts";
 
 const text = z.string().trim().min(1);
 const arabic = text.refine(value => /[ء-ي]/u.test(value), "Arabic text required");
-export const rawAssemblySchema = z.strictObject({
+const assemblyContent = z.strictObject({
   title: arabic.max(120),
   summary: arabic.max(800),
-  needs_clarification: z.boolean(),
   clarification_question: arabic.max(360).optional(),
   items: z.array(z.strictObject({
     product_id: text,
@@ -20,6 +19,17 @@ export const rawAssemblySchema = z.strictObject({
     estimated_usd: z.number().nonnegative().optional(),
   })).max(20),
   safety_warning: arabic.max(600),
+});
+
+export const generatedAssemblySchema = assemblyContent.extend({
+  total_usd: z.number().nonnegative(),
+  is_verified_preset: z.literal(false),
+  needs_review: z.literal(true),
+  wiring_map: z.tuple([]),
+});
+
+export const rawAssemblySchema = assemblyContent.extend({
+  needs_clarification: z.boolean(),
 }).refine(value => !value.needs_clarification || !!value.clarification_question, {
   path: ["clarification_question"], message: "Clarification requires a question",
 });

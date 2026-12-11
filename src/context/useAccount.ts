@@ -2,11 +2,29 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { User } from "@supabase/supabase-js";
+import { z } from "zod";
 import { getBrowserClient } from "@/lib/supabase/client";
 import type { AssemblerResponse, SavedProject } from "@/types/elektron";
 
 type Draft = { id: string; prompt: string; bundle: AssemblerResponse; owner?: string };
 const draftKey = "elektron:pending-project";
+const orderKey = "elektron:pending-whatsapp-order";
+const orderIntentSchema = z.discriminatedUnion("source", [
+  z.object({ source: z.literal("cart") }),
+  z.object({
+    source: z.literal("project"),
+    items: z.array(z.object({ product_id: z.string().min(1), quantity: z.number().int().positive() })).min(1),
+    title: z.string().optional(),
+  }),
+]);
+export type OrderIntent = z.infer<typeof orderIntentSchema>;
+
+function storeOrder(intent: OrderIntent | null) {
+  try {
+    if (intent) sessionStorage.setItem(orderKey, JSON.stringify(intent));
+    else sessionStorage.removeItem(orderKey);
+  } catch { /* Password login can still resume from memory. */ }
+}
 
 function storeDraft(draft: Draft | null) {
   try {
@@ -15,8 +33,11 @@ function storeDraft(draft: Draft | null) {
   } catch { /* In-memory resume still works for password sign-in. */ }
 }
 
-export function useAccount() {
+export function useAccount(onOrderReady: (intent: OrderIntent, owner: string) => void) {
   const [user, setUser] = useState<User | null>(null);
+  const [authReady, setAuthReady] = useState(false);
+  const [isOrderLogin, setIsOrderLogin] = useState(false);
+  const pendingOrder = useRef<OrderIntent | null>(null);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
   const [isSavedProjectsOpen, setIsSavedProjectsOpen] = useState(false);
   const [projects, setProjects] = useState<SavedProject[]>([]);
@@ -31,6 +52,13 @@ export function useAccount() {
 
   useEffect(() => {
     try {
+      const stored = sessionStorage.getItem(orderKey);
+      if (stored) {
+        pendingOrder.current = orderIntentSchema.parse(JSON.parse(stored));
+        queueMicrotask(() => setIsOrderLogin(!!pendingOrder.current));
+      }
+    } catch { storeOrder(null); }
+    try {
       const stored = JSON.parse(sessionStorage.getItem(draftKey) ?? "null");
       if (stored?.id && typeof stored.prompt === "string" && Array.isArray(stored.bundle?.items)) pending.current = stored;
     } catch { storeDraft(null); }
@@ -42,14 +70,27 @@ export function useAccount() {
       history.replaceState(history.state, "", "/");
     }
     const client = getBrowserClient();
-    if (!client) return;
+    if (!client) {
+      queueMicrotask(() => setAuthReady(true));
+      return;
+    }
     let alive = true;
     let events = 0;
     function apply(next: User | null) {
       if (!alive) return;
       activeUser.current = next?.id;
       setUser(next);
-      if (next) setIsAuthOpen(false);
+      setAuthReady(true);
+      if (next) {
+        setIsAuthOpen(false);
+        const intent = pendingOrder.current;
+        if (intent) {
+          pendingOrder.current = null;
+          storeOrder(null);
+          setIsOrderLogin(false);
+          onOrderReady(intent, next.id);
+        }
+      }
       else setIsSavedProjectsOpen(false);
     }
     const { data } = client.auth.onAuthStateChange((_event, session) => {
@@ -59,9 +100,23 @@ export function useAccount() {
     const start = events;
     void client.auth.getUser().then(({ data }) => {
       if (events === start) apply(data.user);
-    }).catch(() => {});
+    }).catch(() => { if (events === start) apply(null); });
     return () => { alive = false; data.subscription.unsubscribe(); };
-  }, []);
+  }, [onOrderReady]);
+
+  function requestOrderLogin(intent: OrderIntent) {
+    pendingOrder.current = intent;
+    storeOrder(intent);
+    setIsOrderLogin(true);
+    setIsAuthOpen(true);
+  }
+
+  function dismissAuth() {
+    pendingOrder.current = null;
+    storeOrder(null);
+    setIsOrderLogin(false);
+    setIsAuthOpen(false);
+  }
 
   useEffect(() => {
     const client = getBrowserClient();
@@ -139,7 +194,8 @@ export function useAccount() {
     } catch { setNotice("تعذّر تسجيل الخروج. حاول مرة أخرى."); }
   }
   return {
-    user, savedProjects: projects.filter(row => row.user_id === uid), requestProjectSave, deleteProject, signOut,
+    user, authReady, isOrderLogin, requestOrderLogin, dismissAuth,
+    savedProjects: projects.filter(row => row.user_id === uid), requestProjectSave, deleteProject, signOut,
     isAuthOpen, setIsAuthOpen, isSavedProjectsOpen, setIsSavedProjectsOpen, loadingProjects, listError,
     refreshProjects: () => refresh(n => n + 1), notice, setNotice,
   };

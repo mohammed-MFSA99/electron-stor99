@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/context/StoreContext";
-import { logOrderDraft } from "@/lib/supabase/log-order";
+import WhatsAppOrderButton from "@/components/overlays/WhatsAppOrderButton";
 import { assemblyTotal, resolveAssemblyParts } from "@/lib/assembly-parts";
-import { buildWhatsAppOrderUrl, formatBomText, usd } from "@/lib/whatsapp";
+import { formatBomText, usd } from "@/lib/whatsapp";
 import type { AssemblerResponse } from "@/types/elektron";
 
 export default function AssemblyResult({ result, prompt }: { result: AssemblerResponse; prompt: string }) {
@@ -52,7 +52,8 @@ export default function AssemblyResult({ result, prompt }: { result: AssemblerRe
     <div className="assembly-actions">
       <button className="pill primary" disabled={!available.length} onClick={() => { addMultipleItems(available); setIsCartOpen(true); }}>أضف القطع المتوفرة للسلة</button>
       <button className="pill outline" disabled={!available.length} onClick={copyBom}>نسخ قائمة القطع (BOM)</button>
-      {available.length > 0 && <a className="pill outline" onClick={() => { void logOrderDraft(available, totalUsd).catch(() => setFeedback("تعذّر تسجيل المسودة. أكّد طلبك في واتساب.")); }} href={buildWhatsAppOrderUrl(available, totalUsd)} target="_blank" rel="noopener noreferrer">افتح مسودة واتساب</a>}
+      {available.length > 0 && <WhatsAppOrderButton className="pill outline" label="افتح مسودة واتساب"
+        intent={{ source: "project", title: result.title, items: available.map(({ product, quantity }) => ({ product_id: product.id, quantity })) }} />}
       <button className="pill outline" onClick={() => requestProjectSave(prompt, { ...result, total_usd: totalUsd })}>حفظ المشروع</button>
     </div>
     <p role="status">{feedback}</p>

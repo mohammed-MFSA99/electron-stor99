@@ -6,6 +6,7 @@ import { useStore } from "@/context/StoreContext";
 import Image from "next/image";
 import { usd } from "@/lib/whatsapp";
 import { assemblyTotal } from "@/lib/assembly-parts";
+import { generatedAssemblySchema } from "@/lib/assembler-schema";
 import type { AssemblerResponse, Preset } from "@/types/elektron";
 import AssemblyResult from "./AssemblyResult";
 
@@ -51,9 +52,12 @@ export default function AiAssemblerSection() {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ prompt: description }), signal: controller.signal,
       });
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(data.error || "تعذّر تجهيز الاقتراح.");
-      if (!controller.signal.aborted) setSelected({ prompt: description, bundle: data });
+      const data = await response.json().catch(() => null);
+      if (!response.ok) throw new Error(typeof data?.error === "string" && data.error.trim()
+        ? data.error : "تعذّر الحصول على رد من المساعد. أعد المحاولة.");
+      const parsed = generatedAssemblySchema.safeParse(data);
+      if (!parsed.success) throw new Error("وصل رد غير مكتمل من المساعد. أعد توليد قائمة القطع.");
+      if (!controller.signal.aborted) setSelected({ prompt: description, bundle: parsed.data });
     } catch (cause) {
       if (!controller.signal.aborted) setError(cause instanceof TypeError || !(cause instanceof Error)
         ? "تعذّر الاتصال بالمساعد. جرّب حزمة جاهزة أو أعد المحاولة." : cause.message);
@@ -92,7 +96,10 @@ export default function AiAssemblerSection() {
           }}>{example}</button>)}</div>
           <button type="button" className="pill primary" disabled={busy} onClick={() => void assemble(prompt)}>{busy ? "جارٍ تجهيز قائمة القطع…" : "جمّع قطع مشروعي"}</button>
           <span role="status" className="sr-only">{busy ? "جارٍ تجهيز قائمة القطع" : ""}</span>
-          {error && <p className="assembly-error" role="alert">{error}</p>}
+          {error && <div className="assembly-error">
+            <p role="alert">{error}</p>
+            <button type="button" className="pill outline" disabled={busy} onClick={() => void assemble(prompt)}>إعادة المحاولة</button>
+          </div>}
         </div>
       </div>
       {selected && <AssemblyResult key={presetId || selected.prompt} result={selected.bundle} prompt={selected.prompt} />}

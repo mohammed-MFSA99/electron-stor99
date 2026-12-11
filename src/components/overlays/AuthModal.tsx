@@ -5,7 +5,7 @@ import { getSupabaseConfig } from "@/lib/supabase/config";
 import StoreDialog from "./StoreDialog";
 
 export default function AuthModal() {
-  const { setIsAuthOpen } = useStore();
+  const { dismissAuth, isOrderLogin } = useStore();
   const [signup, setSignup] = useState(false);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -50,7 +50,8 @@ export default function AuthModal() {
       if (error) throw error;
     } catch { setMessage("تعذّر فتح تسجيل الدخول باستخدام Google."); setBusy(false); }
   }
-  return <StoreDialog title="حساب إلكترون" onDismiss={() => setIsAuthOpen(false)}>
+  return <StoreDialog title="حساب إلكترون" onDismiss={dismissAuth}>
+    {isOrderLogin && <p className="account-note" role="status">يرجى تسجيل الدخول أولاً لتأكيد طلبك عبر واتساب وحفظ بيانات الطلب.</p>}
     <div className="account-tabs">{["تسجيل الدخول", "إنشاء حساب"].map((label, index) =>
       <button key={label} disabled={busy} aria-pressed={signup === Boolean(index)}
         onClick={() => { setSignup(Boolean(index)); setMessage(""); }}>{label}</button>)}</div>

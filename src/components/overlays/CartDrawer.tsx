@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { useStore } from "@/context/StoreContext";
-import { buildWhatsAppOrderUrl, formatBomText, usd } from "@/lib/whatsapp";
+import { formatBomText, usd } from "@/lib/whatsapp";
 import StoreDialog from "./StoreDialog";
-import { logOrderDraft } from "@/lib/supabase/log-order";
+import WhatsAppOrderButton from "./WhatsAppOrderButton";
 import BankTransferStrip from "@/components/layout/BankTransferStrip";
 
 export default function CartDrawer() {
-  const { items, totalUsd, setIsCartOpen, removeItem, updateQuantity } = useStore();
+  const { items, totalUsd, setIsCartOpen, removeItem, updateQuantity, readyOrder, clearOrderReview } = useStore();
   const [feedback, setFeedback] = useState("");
   async function copyBom() {
     try {
@@ -15,7 +15,10 @@ export default function CartDrawer() {
       setFeedback("تم نسخ قائمة القطع والتكلفة.");
     } catch { setFeedback("تعذّر النسخ. يمكنك نسخ القائمة من مسودة واتساب."); }
   }
-  return <StoreDialog title="سلة القطع" className="cart-drawer" onDismiss={() => setIsCartOpen(false)}>
+  return <StoreDialog title="سلة القطع" className="cart-drawer" onDismiss={() => { clearOrderReview(); setIsCartOpen(false); }}>
+    {readyOrder?.source === "cart" && items.length > 0 && <p className="account-note" role="status">
+      تم تسجيل الدخول بنجاح، يمكنك الآن تأكيد طلبك عبر واتساب.
+    </p>}
     {items.length ? <>
       <ul className="cart-lines">{items.map(({ product, quantity }) => <li key={product.id}>
         <h3>{product.name}</h3><p>سعر القطعة <bdi>{usd(product.price_usd)}</bdi></p>
@@ -30,9 +33,7 @@ export default function CartDrawer() {
         <button className="pill outline" onClick={copyBom}>نسخ قائمة القطع والتكلفة (BOM)</button>
         <span role="status">{feedback}</span>
         <BankTransferStrip compact />
-        <a className="pill primary" target="_blank" rel="noopener noreferrer"
-          onClick={() => { void logOrderDraft(items, totalUsd).catch(() => setFeedback("تعذّر تسجيل المسودة لدى المتجر. أكّد طلبك في واتساب.")); }}
-          href={buildWhatsAppOrderUrl(items, totalUsd)}>تأكيد الطلب عبر واتساب</a>
+        <WhatsAppOrderButton className="pill primary" label="تأكيد الطلب عبر واتساب" intent={{ source: "cart" }} />
       </div></> : <p>سلتك فارغة. تصفّح الكتالوج وأضف أول قطعة لمشروعك.</p>}
   </StoreDialog>;
 }
