@@ -19,6 +19,7 @@ export interface Product {
   category: ProductCategory;
   price_usd: number;
   previous_price_usd?: number;
+  description?: string;
   specs: ProductSpecs;
   safety_note: string;
   image_url: string;

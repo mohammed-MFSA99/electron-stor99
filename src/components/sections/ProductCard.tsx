@@ -27,20 +27,25 @@ export default function ProductCard({ product }: { product: Product }) {
     product.previous_price_usd > product.price_usd;
 
   return (
-    <article className="group flex flex-col min-w-0 overflow-hidden bg-white rounded-3xl border border-[#14213D]/12 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-md hover:border-[#FF6B1A]/50">
+    <article className="group flex flex-col h-full min-w-0 overflow-hidden bg-white rounded-3xl border border-[#14213D]/12 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-[#14213D]/25 hover:shadow-[0_16px_32px_-8px_rgba(20,33,61,0.12),0_4px_12px_-2px_rgba(20,33,61,0.06)]">
       <button
         type="button"
         aria-label={"عرض تفاصيل " + product.name}
         onClick={() => setSelectedProduct(product)}
-        className="w-full overflow-hidden focus-visible:outline-offset-[-4px]"
+        className="w-full overflow-hidden bg-white focus-visible:outline-offset-[-4px]"
       >
-        <div className="w-full group-hover:scale-105 transition-transform duration-500 ease-out">
+        <div className="w-full bg-white group-hover:scale-105 transition-transform duration-500 ease-out">
           <ProductVisual product={product} />
         </div>
       </button>
 
-      <div className="p-3.5 sm:p-5 flex-1 flex flex-col text-right">
-        <h3 className="m-0 text-sm sm:text-lg font-bold leading-snug text-[#14213D]">
+      <div
+        aria-hidden="true"
+        className="mx-4 h-px bg-[#14213D]/[0.08] transition-colors duration-300 group-hover:bg-[#14213D]/15"
+      />
+
+      <div className="flex flex-col flex-1 p-4 text-right">
+        <h3 className="m-0 text-sm sm:text-base font-bold leading-snug text-[#14213D]">
           <button
             type="button"
             onClick={() => setSelectedProduct(product)}
@@ -50,45 +55,47 @@ export default function ProductCard({ product }: { product: Product }) {
           </button>
         </h3>
 
-        <div className="mt-2 mb-4 flex items-baseline gap-2">
-          <strong dir="ltr" className="text-base sm:text-xl font-bold text-[#FF6B1A]">
-            {usd(product.price_usd)}
-          </strong>
-          {hasDiscount && (
-            <del dir="ltr" className="text-xs sm:text-sm text-[#14213D]/45">
-              {usd(product.previous_price_usd!)}
-            </del>
-          )}
-        </div>
+        <div className="mt-auto pt-3">
+          <div className="mb-3 flex items-baseline gap-2">
+            <strong dir="ltr" className="text-base sm:text-xl font-bold text-[#FF6B1A]">
+              {usd(product.price_usd)}
+            </strong>
+            {hasDiscount && (
+              <del dir="ltr" className="text-xs sm:text-sm text-[#14213D]/45">
+                {usd(product.previous_price_usd!)}
+              </del>
+            )}
+          </div>
 
-        <div className="mt-auto flex flex-wrap min-[420px]:flex-nowrap items-center gap-2">
-          <button
-            type="button"
-            disabled={!product.in_stock}
-            onClick={add}
-            aria-live="polite"
-            className={`flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition-all duration-300 ${
-              !product.in_stock
-                ? "bg-[#F2EFE9] text-[#14213D]/45 cursor-not-allowed"
-                : added
-                  ? "bg-[#FF6B1A] text-white"
-                  : "bg-[#F6F1EA] text-[#14213D] hover:bg-[#FF6B1A] hover:text-white"
-            }`}
-          >
-            <ShoppingBag size={16} aria-hidden="true" className="shrink-0" />
-            <span className="truncate">
-              {product.in_stock ? (added ? "✓ أُضيف للسلة" : "أضف للسلة") : "غير متوفر"}
-            </span>
-          </button>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              disabled={!product.in_stock}
+              onClick={add}
+              aria-live="polite"
+              className={`w-full sm:flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition-all duration-300 ${
+                !product.in_stock
+                  ? "bg-[#F2EFE9]/70 text-[#14213D]/40 cursor-not-allowed"
+                  : added
+                    ? "bg-[#FF6B1A] text-white shadow-[0_6px_16px_-4px_rgba(255,107,26,0.35)]"
+                    : "bg-[#F2EFE9] text-[#14213D] hover:bg-[#FF6B1A] hover:text-white hover:shadow-[0_6px_16px_-4px_rgba(255,107,26,0.35)]"
+              }`}
+            >
+              <ShoppingBag size={16} aria-hidden="true" className="shrink-0" />
+              <span className="truncate">
+                {product.in_stock ? (added ? "✓ أُضيف للسلة" : "أضف للسلة") : "غير متوفر"}
+              </span>
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setSelectedProduct(product)}
-            className="shrink-0 inline-flex items-center justify-center gap-1 rounded-xl border border-[#14213D]/15 bg-white px-2.5 sm:px-3 py-2.5 text-xs sm:text-sm font-semibold text-[#14213D] hover:border-[#14213D]/40 hover:bg-[#F6F1EA]/60 transition-colors"
-          >
-            <Eye size={15} aria-hidden="true" className="shrink-0" />
-            <span>التفاصيل</span>
-          </button>
+            <button
+              type="button"
+              onClick={() => setSelectedProduct(product)}
+              className="hidden sm:inline-flex shrink-0 items-center justify-center gap-1 rounded-xl border border-[#14213D]/15 bg-white px-3 py-2.5 text-sm font-semibold text-[#14213D] hover:border-[#14213D]/40 hover:bg-[#F2EFE9]/60 transition-colors"
+            >
+              <Eye size={15} aria-hidden="true" className="shrink-0" />
+              <span>التفاصيل</span>
+            </button>
+          </div>
         </div>
       </div>
     </article>
