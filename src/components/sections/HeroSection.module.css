@@ -1,0 +1,30 @@
+/* Start on first paint, independently of React hydration. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(var(--rise)); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    --rise: 22px;
+    --ease: cubic-bezier(.25, .65, .32, 1);
+  }
+  .reveal > div:first-child { animation: fade 1.2s ease-out backwards; }
+  .reveal :global(.hero-ken-burns) { animation-duration: 8.4s; }
+  .reveal h1 { animation: rise .95s var(--ease) .1s backwards; }
+  .reveal :global(.lead) { animation: rise .85s var(--ease) .28s backwards; }
+  .reveal :global(.actions) { animation: rise .75s var(--ease) .46s backwards; }
+  .reveal [role="group"] { animation: fade .65s ease .55s backwards; }
+  .reveal :global(.wrap) > div:last-child { animation: rise .76s var(--ease) .64s backwards; }
+  .reveal :focus-within:is([role="group"], :global(.actions)) { animation: none; }
+  @media (max-width: 767px) {
+    .reveal { --rise: 12px; }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal [aria-pressed] > span { display: none; }
+  .reveal * { transition: none; animation: none; }
+}

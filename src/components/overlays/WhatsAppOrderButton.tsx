@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useStore } from "@/context/StoreContext";
 import type { OrderIntent } from "@/context/useAccount";
 
-export default function WhatsAppOrderButton({ intent, label, className }: {
-  intent: OrderIntent; label: string; className: string;
+export default function WhatsAppOrderButton({ intent, label, className, icon }: {
+  intent: OrderIntent; label: string; className: string; icon?: ReactNode;
 }) {
   const { authReady, openingOrder, confirmOrder } = useStore();
   const [error, setError] = useState("");
@@ -13,7 +13,8 @@ export default function WhatsAppOrderButton({ intent, label, className }: {
   }
   return <>
     <button type="button" className={className} disabled={!authReady || openingOrder} onClick={confirm}>
-      {!authReady ? "جارٍ التحقق من الحساب…" : openingOrder ? "جارٍ تجهيز المسودة…" : label}
+      {icon}
+      <span>{!authReady ? "جارٍ التحقق من الحساب…" : openingOrder ? "جارٍ تجهيز المسودة…" : label}</span>
     </button>
     {error && <p className="account-note" role="alert">{error}</p>}
   </>;

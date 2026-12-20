@@ -1,45 +1,163 @@
-.footer { background: var(--ink); color: var(--paper); }
-.payments { background: var(--paper); padding-block: clamp(24px, 4vw, 48px); }
+.footer {
+  background: radial-gradient(ellipse at 95% 5%, #1c3259, transparent 48%), var(--ink);
+  color: #c9d3e5;
+}
 .columns {
   display: grid;
-  grid-template-columns: 1.5fr 1fr 1fr;
-  grid-template-areas: "brand links contact";
-  gap: clamp(24px, 5vw, 76px);
-
+  grid-template-columns: 1.55fr 1fr 1fr 1.2fr;
+  gap: 4%;
+  padding-block: 54px 36px;
 }
-
-.columns h3 { margin: 0 0 10px; }
-.brand { grid-area: brand; }
-.brand p { max-width: 38ch; margin-block: 14px; }
-.brand > a { display: inline-flex; }
-.social { display: flex; flex-wrap: wrap; gap: 7px; }
-.social a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid #ffffff55;
-  border-radius: 50%;
-  background: transparent;
-}
-.social a:is(:hover, :focus-visible) { background: var(--paper); color: var(--ink); }
-.links { grid-area: links; }
-.contact { grid-area: contact; font-style: normal; }
-.links a, .contact a {
+.columns h3 {
+  color: var(--paper);
+  font-size: 20px;
+  margin: 0 0 14px;
   display: flex;
-  width: fit-content;
-  min-height: 40px;
-  gap: 10px;
   align-items: center;
+  gap: 10px;
 }
-.links a:is(:hover, :focus-visible), .contact a:is(:hover, :focus-visible) {
-  text-decoration: underline;
-  text-decoration-color: var(--orange);
+.columns h3::after {
+  content: "";
+  width: 28px;
+  height: 3px;
+  border-radius: 4px;
+  background: var(--orange);
+}
+.columns > nav a, .contact > *, .social a, .banks button {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  width: fit-content;
+}
+.columns > nav a:is(:hover,:focus-visible), .contact a:is(:hover,:focus-visible) bdi {
+  color: var(--paper);
+  text-decoration: underline var(--orange);
   text-underline-offset: 5px;
 }
-.locations { display: flex; gap: 10px; line-height: 1.9; margin-top: 6px; }
-.locations svg { margin-block-start: 6px; }
-@media (max-width: 640px) {
-  .columns { grid-template-columns: 1fr; grid-template-areas: "brand" "contact" "links"; }
+.brand > a { display: inline-block; }
+.brand p { margin: 12px 0 18px; max-width: 38ch; }
+.social, .banks { display: flex; gap: 10px; }
+.social { gap: 8px; }
+.social a { position: relative; width: 44px; justify-content: center; color: var(--paper); }
+.social a::before { content: ""; position: absolute; inset: 0; }
+.social a svg { position: relative; width: 19px; height: 19px; }
+.social a::before, .contact svg {
+  border-radius: 10px;
+  border: 1px solid #ffffff25;
+
+  background: linear-gradient(145deg,#ffffff18,#ffffff09);
+  color: var(--paper);
+}
+
+.columns .brand h3 { margin: 26px 0 6px; font-size: 20px; }
+.banks { position: relative; }
+.banks button { width: 44px; justify-content: center; }
+.banks img { width: 40px; height: 40px; object-fit: contain; border-radius: 7px; filter: grayscale(1); opacity: .8; }
+.banks button:is(:focus-visible,:active,[aria-expanded="true"]) img { filter: none; opacity: 1; transform: scale(1.035); }
+@media (hover: hover) and (pointer: fine) {
+  .banks button:hover img { filter: none; opacity: 1; transform: scale(1.035); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .banks img { transition: transform .16s ease, filter .2s, opacity .2s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .banks button img { transform: none !important; }
+}
+.brand small { display: block; margin: 0 0 10px; max-width: 40ch; }
+.contact { display: grid; gap: 16px; font-style: normal; font-size: 13px; }
+.contact > * { gap: 10px; }
+.contact svg { width: 44px; height: 44px; padding: 12px; color: #ff934f; background: #ff883312; border-color: #ff883324; }
+.contact bdi { display: block; color: var(--paper); font-size: 16px; font-weight: 700; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .social a, .social a::before, .contact svg {
+    transition: background-color 220ms ease, color 220ms ease, border-color 220ms ease;
+  }
+}
+.end {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  padding-block: 22px;
+  border-top: 1px solid #ffffff21;
+  font-size: 14px;
+}
+.end svg { color: var(--orange); }
+@media (max-width: 960px) {
+  .columns { grid-template-columns: 1fr 1fr; gap: 28px 16px; }
+}
+@media (max-width: 700px) {
+  .columns { padding-block: 32px; font-size: 15px; gap: 24px 10px; }
+  .brand, .columns section, .contact > :nth-child(-n+2) { grid-column: 1 / -1; }
+  .columns h3 { font-size: 16px; margin-bottom: 8px; }
+  .columns h3::after { width: 20px; }
+  .contact { grid-template-columns: 1fr 1fr; }
+  .end { flex-wrap: wrap; gap: 4px 8px; padding-bottom: 78px; }
+  .end span:first-child { width: 100%; text-align: center; }
+}
+.social a:is(:focus-visible,:active) { color: var(--ink); }
+.social a:is(:focus-visible,:active)::before {
+  background: rgb(242 239 233 / 85%);
+  border-color: rgb(242 239 233 / 90%);
+}
+.contact > :is(:active,:focus-visible) svg {
+  background: var(--orange);
+  border-color: var(--orange);
+  color: var(--ink);
+}
+@media (hover:hover) and (pointer:fine) {
+  .social a:hover { color: var(--ink); }
+  .social a:hover::before {
+    background: rgb(242 239 233 / 85%);
+    border-color: rgb(242 239 233 / 90%);
+  }
+  .contact > :hover svg {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--ink);
+  }
+}
+.touchHint { display: none; }
+@media (hover: none), (pointer: coarse), (max-width: 700px) {
+  .banks img { opacity: 1; filter: none; }
+  .touchHint { display: inline; }
+  .mouseHint { display: none; }
+}
+.bankArea { position: relative; }
+.panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: min(100%, 184px);
+  margin-top: 6px;
+  padding: 8px 12px 8px 6px;
+  background: #ffffff0b;
+  border: 1px solid #ffffff24;
+  border-radius: 12px;
+  line-height: 1.5;
+  font-size: 13px;
+}
+.panel bdi { display: block; color: var(--paper); font-size: 14px; letter-spacing: 1px; }
+.panel span { font-size: 12px; }
+.panel button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  height: 44px;
+  color: var(--paper);
+  border-radius: 10px;
+}
+.panel button:is(:hover,:focus-visible,:active) { background: #ffffff12; color: #ff934f; }
+
+@media (min-width: 701px) and (hover: hover) and (pointer: fine) {
+  .panel {
+    position: absolute;
+    bottom: 100%;
+    inset-inline-start: 0;
+    z-index: 2;
+    background: #243654;
+    box-shadow: 0 6px 18px #0003;
+  }
 }

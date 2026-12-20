@@ -25,15 +25,16 @@ import "./catalog.css";
 import "./assembler.css";
 import "./account.css";
 
-export default function LandingPage() {
+export default function LandingPage({ heroMotion }: { heroMotion: boolean }) {
   const { isCartOpen, isAuthOpen, isSavedProjectsOpen, user, notice, setNotice } = useStore();
   return <div id="top">
     <GlobalNav />
     <main>
-      <HeroSection /><HowItWorks />
-      <CatalogSection /><VendorMarquee />
+      <HeroSection motionEnabled={heroMotion} /><HowItWorks />
+      <CatalogSection />
       <AiAssemblerSection />
-      <PromoBanner /><FeaturesAndProof /><MaintenanceSection /><FaqSection />
+      <FeaturesAndProof /><MaintenanceSection /><PromoBanner /><FaqSection />
+      <VendorMarquee />
     </main>
     <Footer /><FloatingWhatsApp />
     <ProductModal />

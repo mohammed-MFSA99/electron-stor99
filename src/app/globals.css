@@ -71,9 +71,13 @@ body {
   }
 }
 
-.marquee:hover .marquee-track,
-.marquee-track:hover {
-  animation-play-state: paused;
+.brands-swiper.swiper {
+  padding-block: 1.75rem;
+  margin-block: -1.75rem;
+}
+
+.brands-swiper .swiper-wrapper {
+  transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

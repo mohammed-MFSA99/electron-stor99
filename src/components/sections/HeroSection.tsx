@@ -1,9 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { animate } from "motion/mini";
 import { ArrowLeft, ShieldCheck } from "lucide-react";
 
+import styles from "./HeroSection.module.css";
+const SLIDE_MS = 7000;
 const SLIDES = [
   {
     src: "/identity/bench.webp",
@@ -23,19 +26,50 @@ const SLIDES = [
   },
 ] as const;
 
-export default function HeroSection() {
+export default function HeroSection({ motionEnabled = true }: { motionEnabled?: boolean }) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [prevSlide, setPrevSlide] = useState<number | null>(null);
 
+  const progress = useRef<HTMLSpanElement>(null);
+  const trust = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    const timer = setInterval(() => {
-      setActiveSlide(current => {
-        setPrevSlide(current);
-        return (current + 1) % SLIDES.length;
-      });
-    }, 5500);
-    return () => clearInterval(timer);
-  }, [activeSlide]);
+    const next = () => {
+      setPrevSlide(activeSlide);
+      setActiveSlide((activeSlide + 1) % SLIDES.length);
+    };
+    if (!motionEnabled) {
+      const timer = setTimeout(next, 5500);
+      return () => clearTimeout(timer);
+    }
+
+    const bar = progress.current!;
+    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+    // One clock drives both the indicator and the slide change.
+    const clock = animate(bar, { transform: ["scaleX(1)", "scaleX(0)"] },
+      { duration: SLIDE_MS / 1000, ease: "linear" });
+    const sync = () => {
+      bar.hidden = reduced.matches;
+      if (document.hidden || reduced.matches) clock.pause();
+      else clock.play();
+    };
+    let current = true;
+    clock.then(() => { if (current) next(); });
+    // Wait only for the remaining CSS entrance, even when hydration is late.
+    const entrance = trust.current?.getAnimations() ?? [];
+    if (entrance.length) {
+      clock.pause();
+      Promise.allSettled(entrance.map(a => a.finished)).then(() => { if (current) sync(); });
+    } else sync();
+    document.addEventListener("visibilitychange", sync);
+    reduced.addEventListener("change", sync);
+    return () => {
+      current = false;
+      clock.cancel();
+      document.removeEventListener("visibilitychange", sync);
+      reduced.removeEventListener("change", sync);
+    };
+  }, [activeSlide, motionEnabled]);
 
   function selectSlide(index: number) {
     if (index === activeSlide) return;
@@ -44,7 +78,7 @@ export default function HeroSection() {
   }
 
   return (
-    <section className="hero relative isolate overflow-hidden bg-[#14213D] text-[#F2EFE9] pt-32 pb-16 md:pt-40 md:pb-28">
+    <section className={`${motionEnabled ? styles.reveal : ""} hero relative isolate overflow-hidden bg-[#14213D] text-[#F2EFE9] pt-32 pb-16 md:pt-40 md:pb-28`}>
       <div className="absolute inset-0 -z-20 overflow-hidden" aria-hidden="true">
         {SLIDES.map((slide, index) => {
           const isActive = index === activeSlide;
@@ -105,16 +139,21 @@ export default function HeroSection() {
                   onClick={() => selectSlide(index)}
                   aria-label={`عرض الشريحة ${index + 1}`}
                   aria-pressed={active}
-                  className={`h-2.5 rounded-full transition-all duration-300 ${
+                  className={`relative overflow-hidden h-2.5 rounded-full transition-all duration-300 ${
                     active ? "w-8 bg-[#FF6B1A]" : "w-2.5 bg-white/35 hover:bg-white/65"
                   }`}
-                />
+                >
+                  {active && (
+                    <span ref={progress} hidden={!motionEnabled} aria-hidden="true"
+                      className="absolute inset-0 origin-left bg-[#14213D]/55" />
+                  )}
+                </button>
               );
             })}
           </div>
         </div>
 
-        <div className="mt-8 md:mt-0 md:absolute md:bottom-0 md:left-0 inline-flex items-center gap-3 rounded-2xl bg-[#14213D]/80 backdrop-blur-md border border-white/15 px-4 py-3 text-[#F2EFE9] shadow-lg">
+        <div ref={trust} className="mt-8 md:mt-0 md:absolute md:bottom-0 md:left-0 inline-flex items-center gap-3 rounded-2xl bg-[#14213D]/80 backdrop-blur-md border border-white/15 px-4 py-3 text-[#F2EFE9] shadow-lg">
           <span className="grid place-items-center w-9 h-9 rounded-xl bg-[#FF6B1A]/15 text-[#FF6B1A] shrink-0">
             <ShieldCheck size={20} aria-hidden="true" />
           </span>
