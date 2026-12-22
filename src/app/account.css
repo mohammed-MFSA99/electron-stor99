@@ -1,13 +1,69 @@
-.account-tabs, .saved-account { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-block: 12px 18px; }
-.account-tabs button { padding: 8px 14px; border-radius: 9999px; }
-.account-tabs button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
-.account-form, .account-form label { display: grid; gap: 7px; }
-.account-form { gap: 14px; margin-block: 16px; }
-.account-form input { min-width: 0; width: 100%; border: var(--rule); border-radius: 10px; padding: 9px 12px; }
-.account-note, .saved-card { background: var(--paper); padding: 14px; margin-block: 12px; border-radius: 18px; border: var(--rule); }
-.google-auth { width: 100%; }
+.account-note { background: var(--paper); padding: 14px; margin-block: 12px; border-radius: 18px; border: var(--rule); }
+
 .store-dialog button:disabled { opacity: .58; cursor: default; }
 .account-toast { position: fixed; z-index: 6; bottom: 22px; inset-inline-start: 16px; max-width: 85vw; background: var(--ink); color: var(--paper); border: 1px solid var(--paper); border-radius: 18px; padding: 10px 16px; }
 .account-toast button { padding-inline: 10px; }
 .session-dot { position: absolute; inset-inline-end: 6px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: #88d698; }
-.saved-card, .saved-account { overflow-wrap: anywhere; }
+
+.store-dialog.auth-dialog {
+  width: min(450px, 94vw);
+  max-height: 96dvh;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 24px;
+}
+.auth-sheet {
+  background: white;
+  padding: 22px 30px 28px;
+  border-radius: inherit;
+}
+.auth-sheet h2 { margin: 12px 0 0; font-size: 28px; }
+.auth-sheet p, .auth-divider { font-size: 14px; color: #54627a; line-height: 1.6; }
+.auth-sheet button { font-weight: 700; }
+.auth-icon, .auth-submit, .google-auth, .auth-divider, .auth-field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+}
+.auth-icon { width: 44px; height: 44px; border-radius: 50%; flex: none; }
+.account-tabs { display: flex; padding: 4px; border-radius: 15px; background: var(--paper); margin: 20px 0 15px; }
+.account-tabs button { flex: 1; min-height: 44px; border-radius: 12px; }
+.account-tabs button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
+.google-auth, .auth-submit { width: 100%; min-height: 49px; border-radius: 12px; }
+.google-auth { border: 1px solid #cdd4df; }
+.auth-submit { background: var(--orange); margin-top: 12px; }
+.auth-divider { margin: 14px 0; }
+.auth-divider::before, .auth-divider::after { content: ""; height: 1px; flex: 1; background: #dbe0e7; }
+.account-form label { display: block; font-size: 15px; font-weight: 700; }
+.account-form label:not(:first-child) { margin-top: 14px; }
+.auth-field { border: 1px solid #c1cad7; margin-top: 6px; padding-inline: 13px; border-radius: 12px; color: #62718a; min-height: 48px; }
+.auth-field input { flex: 1; width: 100%; min-width: 0; color: var(--ink); font-size: 16px; height: 46px; outline: none; }
+.auth-field:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px #14213d18; }
+.auth-field:has([aria-invalid=true]) { border-color: #ab2636; }
+.auth-field .auth-icon { margin-inline-end: -11px; }
+.auth-help { font-size: 14px; min-height: 44px; }
+.auth-help + .auth-submit { margin-top: 4px; }
+.auth-sheet a, .auth-help:hover { text-decoration: underline; text-underline-offset: 4px; }
+.auth-sheet .auth-error { color: #ab2636; }
+.account-form p:not(:empty) { margin-top: 8px; }
+.account-form p:empty { display: none; }
+@media (hover:hover) {
+  .auth-icon:hover { background: var(--paper); }
+  .google-auth:hover { background: #f2f5f9; border-color: #7b899f; }
+  .auth-submit:hover { background: #ff843e; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .auth-sheet button { transition: background-color .2s, color .2s, border-color .2s; }
+}
+@media (max-width: 540px), (max-height: 700px) {
+  .auth-sheet { padding: 15px 20px 22px; }
+  .auth-sheet h2 { font-size: 25px; }
+}
+@media (max-height: 680px) {
+  .auth-sheet { padding-block: 10px 16px; }
+  .auth-sheet h2 { margin-top: 6px; }
+  .account-tabs { margin: 12px 0; }
+  .auth-divider { margin: 9px 0; }
+}

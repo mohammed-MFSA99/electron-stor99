@@ -1,0 +1,77 @@
+.store-dialog.store-drawer {
+  inset: 0 auto 0 0; margin: 0; padding: 0; border: 0; border-radius: 0;
+  width: min(448px, 100%); max-width: 100%; height: 100dvh; max-height: none;
+  /* Prevent dialog focus from scrolling the translated panel into view in RTL. */
+  overflow: clip; background: transparent;
+}
+.drawer-panel {
+  --pad: clamp(14px, 4vw, 22px);
+  display: flex; flex-direction: column; height: 100%; background: var(--canvas);
+  overflow-wrap: anywhere; padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+}
+.drawer-panel :is(h2,h3,p,ul) { margin: 0; padding: 0; }
+.drawer-panel h2 { font-size: clamp(18px, 5.6vw, 23px); }
+.drawer-panel h3 { font-size: 18px; line-height: 1.5; }
+.drawer-panel :is(p,time) { font-size: 14px; color: #475875; line-height: 1.7; }
+.drawer-panel svg { width: 19px; height: 19px; flex: none; }
+.drawer-panel :is(button,a) {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  min-height: 44px; border-radius: 12px; font-weight: 600; color: var(--ink);
+  transition: background-color .18s, color .18s, transform .18s;
+}
+.drawer-panel :focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
+.drawer-heading,.drawer-pair,.drawer-actions,.drawer-stepper {
+  display: flex; align-items: center; gap: 10px;
+}
+.drawer-heading { padding: 14px var(--pad); border-bottom: var(--rule); }
+.drawer-heading span { background: var(--paper); border-radius: 30px; padding: 4px 10px; font-size: 14px; font-weight: 700; }
+.drawer-icon { width: 44px; flex: none; margin-inline-start: auto; }
+.drawer-content { flex: 1; overflow: auto; overscroll-behavior: contain; padding-inline: var(--pad); }
+.drawer-pair { justify-content: space-between; }
+.drawer-pair strong { font-size: 20px; }
+.drawer-panel .danger { color: #bd2434; }
+.drawer-panel .drawer-action { background: var(--orange); padding: 9px; font-size: 16px; }
+.drawer-panel .secondary { background: transparent; border: var(--rule); }
+.drawer-panel .drawer-action.danger { background: #ffe4e6; }
+.drawer-line {
+  display: grid; grid-template-columns: 66px minmax(0,1fr) auto;
+  padding-block: 16px; gap: 10px; border-bottom: var(--rule);
+}
+.drawer-line h3 { font-size: 16px; }
+.drawer-thumb { grid-row: span 2; align-self: center; background: #f6f6f5; padding: 5px; border-radius: 13px; display: grid; place-items: center; }
+.drawer-thumb img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 8px; }
+.drawer-stepper { width: fit-content; border: var(--rule); border-radius: 12px; gap: 0; }
+.drawer-stepper button { width: 44px; }
+.drawer-stepper output { min-width: 24px; text-align: center; font-weight: 700; }
+.drawer-stepper span { display: inline-block; }
+.drawer-checkout {
+  display: grid; gap: 12px; padding: 16px var(--pad); border-top: var(--rule);
+  box-shadow: 0 -8px 24px #14213d08; max-height: 50%; overflow: auto;
+}
+.drawer-checkout button { flex: none; }
+.drawer-checkout .drawer-action { min-height: 50px; }
+.drawer-checkout [role=status] { font-size: 14px; }
+.drawer-checkout [role=status] button { text-decoration: underline; padding-inline: 8px; }
+.drawer-empty { display: grid; justify-items: center; text-align: center; gap: 12px; padding-block: min(15dvh, 120px) 24px; }
+.drawer-empty svg { background: var(--paper); width: 72px; height: 72px; padding: 20px; border-radius: 50%; }
+.drawer-empty .drawer-action { margin-top: 8px; padding-inline: 24px; }
+.drawer-project:first-of-type { margin-top: 16px; }
+.drawer-project { background: #f8f7f4; border: 1px solid #e8e4db; border-radius: 18px; margin-bottom: 16px; padding: 12px; }
+.drawer-project p { margin-top: 6px; white-space: pre-line; }
+.drawer-project summary { cursor: pointer; padding-block: 10px; font-size: 14px; }
+.drawer-project small { display: inline-block; color: #933b0c; background: #ffead5; padding: 3px 8px; border-radius: 7px; margin-top: 8px; }
+.drawer-price { margin-block: 14px; padding-top: 12px; border-top: var(--rule); }
+.drawer-actions { margin-top: 10px; }
+.drawer-actions button { flex: 1; font-size: 14px; }
+@media (hover:hover) and (pointer:fine) {
+  .drawer-panel button:enabled:hover { background-color: #eef1f6; }
+  .drawer-panel .danger:enabled:hover { background-color: #fee2e2; }
+  .drawer-panel .drawer-action:not(.secondary,.danger):hover:not(:disabled) { background-color: #ff823e; }
+}
+@media (max-width: 360px) {
+  .drawer-line { grid-template-columns: 50px 1fr auto; gap: 6px; }
+  .drawer-actions { flex-direction: column; align-items: stretch; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drawer-panel :is(button,a) { transition: none; }
+}

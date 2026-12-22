@@ -1,7 +1,6 @@
 import Image from "next/image";
-import { Search, ShoppingBag, UserRound } from "lucide-react";
-
-
+import { Search, ShoppingBag } from "lucide-react";
+import AccountMenu from "./AccountMenu";
 import { useEffect, useState } from "react";
 import { useStore } from "@/context/StoreContext";
 
@@ -27,8 +26,14 @@ export default function GlobalNav() {
     <div className={`nav-links border-t md:border-t-0 transition-colors duration-300 ${scrolled ? "border-white/10" : "border-transparent"}`}>{sections.map(([id,label]) => <a key={id} href={"#"+id} aria-current={active === id ? "location" : undefined}>{label}</a>)}</div>
     <div className="nav-actions">
       <button aria-label="بحث" onClick={() => { document.getElementById("catalog")?.scrollIntoView(); document.getElementById("catalog-search")?.focus({preventScroll:true}); }}><Search /></button>
-      <button aria-label="الملف الشخصي" onClick={() => user ? setIsSavedProjectsOpen(true) : setIsAuthOpen(true)}><UserRound />{user && <span className="session-dot" />}</button>
       <button aria-label={`السلة، ${count} قطعة`} onClick={() => setIsCartOpen(true)}><ShoppingBag /><span className="badge">{count}</span></button>
+      {user ? (
+        <AccountMenu user={user} openProjects={() => setIsSavedProjectsOpen(true)} />
+      ) : (
+        <button type="button" className="nav-login" aria-haspopup="dialog" onClick={() => setIsAuthOpen(true)}>
+          <span>تسجيل الدخول</span><span>دخول</span>
+        </button>
+      )}
     </div>
   </nav>
   </header>;
