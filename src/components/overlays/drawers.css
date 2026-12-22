@@ -16,8 +16,8 @@
 .drawer-panel svg { width: 19px; height: 19px; flex: none; }
 .drawer-panel :is(button,a) {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px;
-  min-height: 44px; border-radius: 12px; font-weight: 600; color: var(--ink);
-  transition: background-color .18s, color .18s, transform .18s;
+  min-height: 44px; border-radius: var(--control-radius); font-weight: 600; color: var(--ink);
+  transition: background-color .2s, color .2s, transform .2s;
 }
 .drawer-panel :focus-visible { outline: 2px solid var(--ink); outline-offset: -3px; }
 .drawer-heading,.drawer-pair,.drawer-actions,.drawer-stepper {
@@ -40,7 +40,7 @@
 .drawer-line h3 { font-size: 16px; }
 .drawer-thumb { grid-row: span 2; align-self: center; background: #f6f6f5; padding: 5px; border-radius: 13px; display: grid; place-items: center; }
 .drawer-thumb img { width: 100%; aspect-ratio: 1; object-fit: contain; border-radius: 8px; }
-.drawer-stepper { width: fit-content; border: var(--rule); border-radius: 12px; gap: 0; }
+.drawer-stepper { width: fit-content; border: var(--rule); border-radius: var(--control-radius); gap: 0; }
 .drawer-stepper button { width: 44px; }
 .drawer-stepper output { min-width: 24px; text-align: center; font-weight: 700; }
 .drawer-stepper span { display: inline-block; }

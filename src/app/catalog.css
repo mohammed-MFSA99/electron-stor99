@@ -23,7 +23,7 @@
   height: 50px;
   padding-inline: 16px 4px;
   border: 1px solid #14213d40;
-  border-radius: 9999px;
+  border-radius: var(--control-radius);
   background: var(--canvas);
   box-shadow: 0 3px 10px #14213d06;
 }
@@ -42,7 +42,7 @@
   min-height: 44px;
   padding: 7px 19px;
   border: 2px solid var(--ink);
-  border-radius: 9999px;
+  border-radius: var(--control-radius);
   background: transparent;
   color: var(--ink);
   font-size: 15px;
@@ -64,8 +64,8 @@
   .category-bar button:hover { background: var(--ink); color: var(--canvas); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .category-bar button { transition: background-color .18s, color .18s; }
-  .catalog-search { transition: border-color .18s, box-shadow .18s; }
+  .category-bar button { transition: background-color .2s, color .2s; }
+  .catalog-search { transition: border-color .2s, box-shadow .2s; }
 }
 @media (max-width: 800px) {
   .category-bar {
@@ -142,6 +142,7 @@
 .safety { margin-block: 18px; background: var(--paper); border-inline-start: 3px solid var(--orange); padding: 12px; }
 @keyframes veil { from { opacity: 0; } }
 @media(max-width: 640px) {
+  .product-modal { padding: 14px; }
   .quick-view { grid-template-columns: 1fr; }
   .quick-view .product-visual { width: min(100%, 250px); margin-inline: auto; }
   .catalog-tools { align-items: start; flex-direction: column; }
@@ -160,7 +161,8 @@
   .product-preview:hover .product-visual { transform: scale(1.035); }
 }
 @media (prefers-reduced-motion:no-preference) {
-  .pill,.product-visual { transition: transform .16s ease, filter .16s ease; }
+  .pill { transition: background-color .2s, color .2s, border-color .2s, transform .2s, filter .2s; }
+  .product-visual { transition: transform .16s ease, filter .16s ease; }
   .pill:not(:disabled):active { transform: scale(.97); }
 }
 @media (max-width:720px) {
@@ -180,5 +182,5 @@
   background: var(--ink);
 }
 #catalog[data-animated] .category-bar button[aria-pressed="true"]::before { z-index: 1; }
-#catalog[data-animated] .catalog-search > svg { transition: color .18s ease; }
+#catalog[data-animated] .catalog-search > svg { transition: color .2s ease; }
 #catalog[data-animated] .catalog-search:focus-within > svg { color: var(--ink); }

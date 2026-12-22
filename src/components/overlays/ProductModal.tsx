@@ -18,20 +18,18 @@ function ProductModalContent({ product }: { product: Product }) {
       hideHeader
       className="product-modal bg-white border border-[#14213D]/12 p-5 sm:p-7 max-h-[90vh] overflow-y-auto shadow-[0_20px_50px_rgba(20,33,61,0.16)]"
     >
-      <div className="flex justify-end mb-2 sm:mb-0">
-        <button
-          type="button"
-          aria-label="إغلاق"
-          onClick={() => setSelectedProduct(null)}
-          className="w-9 h-9 rounded-full bg-transparent border-0 text-[#14213D]/70 flex items-center justify-center transition-colors duration-200 hover:bg-[#FEE2E2] hover:text-[#DC2626] sm:absolute sm:top-4 sm:left-4 sm:z-10"
-        >
-          <X size={18} aria-hidden="true" />
-        </button>
-      </div>
+      <button
+        type="button"
+        aria-label="إغلاق"
+        onClick={() => setSelectedProduct(null)}
+        className="absolute top-4 left-4 z-10 size-11 border-0 text-[#14213D]/70 flex items-center justify-center transition-colors duration-200 hover:bg-[#FEE2E2] hover:text-[#DC2626]"
+      >
+        <X size={18} aria-hidden="true" />
+      </button>
 
       <div className="quick-view">
         <div className="bg-[#F2EFE9]/65 border border-[#14213D]/10 rounded-2xl p-3 sm:p-4 overflow-hidden">
-          <div className="rounded-xl overflow-hidden bg-white max-w-[210px] sm:max-w-none mx-auto">
+          <div className="rounded-xl overflow-hidden bg-white max-w-[min(20dvh,calc(100%_-_68px))] sm:max-w-none mx-auto">
             <ProductVisual product={product} />
           </div>
         </div>
@@ -82,19 +80,19 @@ function ProductModalContent({ product }: { product: Product }) {
             <p>{product.safety_note}</p>
           </aside>
 
-          <div className="flex items-center justify-between gap-4 pt-3.5 mt-3.5 border-t border-[#14213D]/10">
+          <div className="flex items-center justify-between flex-wrap gap-3 pt-3.5 mt-3.5 border-t border-[#14213D]/10">
             <div className="flex items-center gap-2.5">
               <span className="text-xs sm:text-sm font-semibold text-[#14213D]/80">الكمية</span>
               <div
                 dir="ltr"
-                className="inline-flex items-center rounded-full border border-[#14213D]/15 bg-[#F2EFE9]/50 h-10 px-1.5 gap-1"
+                className="inline-flex items-center rounded-[var(--control-radius)] border border-[#14213D]/15 bg-[#F2EFE9]/50 gap-1"
               >
                 <button
                   type="button"
                   aria-label="تقليل الكمية"
                   disabled={!product.in_stock || quantity <= 1}
                   onClick={() => setQuantity(q => Math.max(1, q - 1))}
-                  className="w-7 h-7 rounded-full grid place-items-center text-[#14213D] hover:bg-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="size-11 duration-200 grid place-items-center text-[#14213D] hover:bg-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <Minus size={14} aria-hidden="true" />
                 </button>
@@ -106,14 +104,14 @@ function ProductModalContent({ product }: { product: Product }) {
                   aria-label="زيادة الكمية"
                   disabled={!product.in_stock}
                   onClick={() => setQuantity(q => q + 1)}
-                  className="w-7 h-7 rounded-full grid place-items-center text-[#14213D] hover:bg-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
+                  className="size-11 duration-200 grid place-items-center text-[#14213D] hover:bg-white transition-colors disabled:opacity-40 disabled:cursor-not-allowed"
                 >
                   <Plus size={14} aria-hidden="true" />
                 </button>
               </div>
             </div>
 
-            <strong dir="ltr" className="text-xl sm:text-2xl font-bold text-[#FF6B1A] tabular-nums">
+            <strong dir="ltr" className="text-lg min-[370px]:text-xl sm:text-2xl font-bold text-[#FF6B1A] tabular-nums">
               {usd(product.price_usd * quantity)}
             </strong>
           </div>
@@ -126,7 +124,7 @@ function ProductModalContent({ product }: { product: Product }) {
               setSelectedProduct(null);
               setIsCartOpen(true);
             }}
-            className={`w-full h-11 rounded-full mt-3.5 inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold transition-colors duration-200 ${
+            className={`w-full h-11 mt-3.5 inline-flex items-center justify-center gap-2 text-sm sm:text-base font-semibold transition-colors duration-200 ${
               product.in_stock
                 ? "bg-[#FF6B1A] text-white hover:bg-[#D9530B]"
                 : "bg-[#F2EFE9] text-[#14213D]/45 cursor-not-allowed"

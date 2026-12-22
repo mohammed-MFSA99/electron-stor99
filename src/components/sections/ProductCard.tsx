@@ -73,7 +73,7 @@ export default function ProductCard({ product }: { product: Product }) {
               disabled={!product.in_stock}
               onClick={add}
               aria-live="polite"
-              className={`w-full sm:flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold transition-all duration-300 ${
+              className={`w-full sm:flex-1 min-w-0 inline-flex items-center justify-center gap-1.5 min-h-11 px-3 py-2.5 text-xs sm:text-sm font-bold transition-all duration-200 ${
                 !product.in_stock
                   ? "bg-[#F2EFE9]/70 text-[#14213D]/40 cursor-not-allowed"
                   : added
@@ -90,7 +90,7 @@ export default function ProductCard({ product }: { product: Product }) {
             <button
               type="button"
               onClick={() => setSelectedProduct(product)}
-              className="hidden sm:inline-flex shrink-0 items-center justify-center gap-1 rounded-xl border border-[#14213D]/15 bg-white px-3 py-2.5 text-sm font-semibold text-[#14213D] hover:border-[#14213D]/40 hover:bg-[#F2EFE9]/60 transition-colors"
+              className="hidden sm:inline-flex shrink-0 items-center justify-center gap-1 min-h-11 border border-[#14213D]/15 bg-white px-3 py-2.5 text-sm font-semibold text-[#14213D] hover:border-[#14213D]/40 hover:bg-[#F2EFE9]/60 transition-colors duration-200"
             >
               <Eye size={15} aria-hidden="true" className="shrink-0" />
               <span>التفاصيل</span>

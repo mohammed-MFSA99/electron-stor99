@@ -17,12 +17,17 @@
 }
 
 :root {
+  --control-radius: 12px;
   --paper: #F2EFE9;
   --canvas: #FFFFFF;
   --ink: #14213D;
   --orange: #FF6B1A;
   --rule: 1px solid #14213d31;
   --board: url("/identity/board.png");
+}
+
+@layer base {
+  button, input, textarea, summary { border-radius: var(--control-radius); }
 }
 
 @theme inline {

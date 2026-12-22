@@ -140,7 +140,7 @@ export default function AiAssemblerSection() {
                 required
                 placeholder="صِف الفكرة، واللوحة وجهد التغذية إذا تعرفهما."
                 rows={4}
-                className="w-full min-h-[135px] resize-none rounded-2xl bg-[#0F192E]/85 border border-white/12 p-4 text-[#F2EFE9] placeholder:text-[#F2EFE9]/45 focus:outline-none focus:border-[#FF6B1A]/70 transition-colors"
+                className="w-full min-h-[135px] resize-none duration-200 bg-[#0F192E]/85 border border-white/12 p-4 text-[#F2EFE9] placeholder:text-[#F2EFE9]/45 focus:outline-none focus:border-[#FF6B1A]/70 transition-colors"
               />
               <div data-lab="examples" className="flex flex-wrap gap-2 mt-4">
                 {examples.map(example => {
@@ -155,7 +155,7 @@ export default function AiAssemblerSection() {
                         setPrompt(example);
                         void assemble(example);
                       }}
-                      className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm border transition-all duration-200 disabled:opacity-60 disabled:cursor-default ${
+                      className={`min-h-11 px-3.5 py-1.5 text-xs sm:text-sm border transition-all duration-200 disabled:opacity-60 disabled:cursor-default ${
                         isChipActive
                           ? "bg-[#FF6B1A]/15 border-[#FF6B1A]/70 text-[#FF6B1A] font-semibold"
                           : "bg-white/[0.04] border-white/12 text-[#F2EFE9]/80 hover:border-white/30 hover:text-[#F2EFE9]"
@@ -174,7 +174,7 @@ export default function AiAssemblerSection() {
                 disabled={busy}
                 aria-busy={busy}
                 onClick={() => void assemble(prompt)}
-                className="w-full h-12 rounded-full bg-[#FF6B1A] text-[#14213D] font-bold hover:bg-[#FF7F36] active:bg-[#E85D0E] transition-colors duration-200 inline-flex items-center justify-center gap-2 disabled:cursor-wait"
+                className="w-full h-12 bg-[#FF6B1A] text-[#14213D] font-bold hover:bg-[#FF7F36] active:bg-[#E85D0E] transition-colors duration-200 inline-flex items-center justify-center gap-2 disabled:cursor-wait"
               >
                 {busy ? "جارٍ تجهيز قائمة القطع…" : "جمع قطع مشروعي"}
               </button>
@@ -189,7 +189,7 @@ export default function AiAssemblerSection() {
                     type="button"
                     disabled={busy}
                     onClick={() => void assemble(prompt)}
-                    className="shrink-0 rounded-full border border-white/25 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#F2EFE9] hover:bg-white/10 transition-colors disabled:opacity-60"
+                    className="shrink-0 min-h-11 duration-200 border border-white/25 px-4 py-1.5 text-xs sm:text-sm font-semibold text-[#F2EFE9] hover:bg-white/10 transition-colors disabled:opacity-60"
                   >
                     إعادة المحاولة
                   </button>
@@ -214,7 +214,7 @@ export default function AiAssemblerSection() {
                     type="button"
                     aria-pressed={isActive}
                     onClick={() => choosePreset(preset)}
-                    className={`w-full text-start rounded-2xl p-4 border transition-all duration-200 flex flex-col gap-3 ${
+                    className={`w-full text-start p-4 border transition-all duration-200 flex flex-col gap-3 ${
                       isActive
                         ? "border-[#FF6B1A]/70 bg-[#FF6B1A]/[0.07]"
                         : "bg-white/[0.03] border-white/10 hover:border-white/25 hover:bg-white/[0.05]"
@@ -238,7 +238,7 @@ export default function AiAssemblerSection() {
                         </small>
                       </div>
                       <span
-                        className={`inline-flex items-center rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors ${
+                        className={`inline-flex items-center rounded-[var(--control-radius)] px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                           isActive ? "bg-[#FF6B1A] text-[#F2EFE9]" : "bg-white/10 text-[#F2EFE9]/90"
                         }`}
                       >

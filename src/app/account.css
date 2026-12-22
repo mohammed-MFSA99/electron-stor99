@@ -2,7 +2,7 @@
 
 .store-dialog button:disabled { opacity: .58; cursor: default; }
 .account-toast { position: fixed; z-index: 6; bottom: 22px; inset-inline-start: 16px; max-width: 85vw; background: var(--ink); color: var(--paper); border: 1px solid var(--paper); border-radius: 18px; padding: 10px 16px; }
-.account-toast button { padding-inline: 10px; }
+.account-toast button { min-width: 44px; min-height: 44px; }
 .session-dot { position: absolute; inset-inline-end: 6px; top: 7px; width: 9px; height: 9px; border-radius: 50%; background: #88d698; }
 
 .store-dialog.auth-dialog {
@@ -27,18 +27,18 @@
   justify-content: center;
   gap: 9px;
 }
-.auth-icon { width: 44px; height: 44px; border-radius: 50%; flex: none; }
+.auth-icon { width: 44px; height: 44px; border-radius: var(--control-radius); flex: none; }
 .account-tabs { display: flex; padding: 4px; border-radius: 15px; background: var(--paper); margin: 20px 0 15px; }
-.account-tabs button { flex: 1; min-height: 44px; border-radius: 12px; }
+.account-tabs button { flex: 1; min-height: 44px; border-radius: var(--control-radius); }
 .account-tabs button[aria-pressed=true] { background: var(--ink); color: var(--paper); }
-.google-auth, .auth-submit { width: 100%; min-height: 49px; border-radius: 12px; }
+.google-auth, .auth-submit { width: 100%; min-height: 49px; border-radius: var(--control-radius); }
 .google-auth { border: 1px solid #cdd4df; }
 .auth-submit { background: var(--orange); margin-top: 12px; }
 .auth-divider { margin: 14px 0; }
 .auth-divider::before, .auth-divider::after { content: ""; height: 1px; flex: 1; background: #dbe0e7; }
 .account-form label { display: block; font-size: 15px; font-weight: 700; }
 .account-form label:not(:first-child) { margin-top: 14px; }
-.auth-field { border: 1px solid #c1cad7; margin-top: 6px; padding-inline: 13px; border-radius: 12px; color: #62718a; min-height: 48px; }
+.auth-field { border: 1px solid #c1cad7; margin-top: 6px; padding-inline: 13px; border-radius: var(--control-radius); color: #62718a; min-height: 48px; }
 .auth-field input { flex: 1; width: 100%; min-width: 0; color: var(--ink); font-size: 16px; height: 46px; outline: none; }
 .auth-field:focus-within { border-color: var(--ink); box-shadow: 0 0 0 3px #14213d18; }
 .auth-field:has([aria-invalid=true]) { border-color: #ab2636; }

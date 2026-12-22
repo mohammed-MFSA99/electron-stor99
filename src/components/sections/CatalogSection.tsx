@@ -139,7 +139,7 @@ export default function CatalogSection() {
               type="button"
               aria-label="مسح البحث"
               onClick={() => { setSearchQuery(""); search.current?.focus(); }}
-              className="shrink-0 size-11 grid place-items-center rounded-full hover:bg-[#14213D]/10"
+              className="shrink-0 size-11 grid place-items-center transition-colors duration-200 hover:bg-[#14213D]/10"
             >
               <X size={18} aria-hidden="true" />
             </motion.button>
@@ -155,7 +155,7 @@ export default function CatalogSection() {
                 <motion.span aria-hidden="true" className="category-fill"
                   layoutId={`selection-${slideGroup}`}
                   initial={false} transition={{ duration: compact ? 0.26 : 0.32, ease }}
-                  style={{ borderRadius: 999 }} />
+                  style={{ borderRadius: "var(--control-radius)" }} />
               )}
               {category}
             </button>

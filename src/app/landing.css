@@ -15,7 +15,7 @@ summary::-webkit-details-marker { display: none; }
 section[id], #how { scroll-margin-block-start: 82px; }
 .row, .actions, .pill, .nav-row, .nav-links, .nav-actions { display: flex; align-items: center; gap: 16px; }
 .row, .nav-row { justify-content: space-between; }
-.pill { display: inline-flex; justify-content: center; border-radius: 9999px; min-height: 46px; padding: 8px 23px; font-weight: 700; gap: 9px; }
+.pill { display: inline-flex; justify-content: center; border-radius: var(--control-radius); min-height: 46px; padding: 8px 23px; font-weight: 700; gap: 9px; }
 .primary { background: var(--orange); color: var(--ink); }
 .outline { border: 1px solid currentColor; }
 .ticker { height: 30px; overflow: hidden; text-align: center; background: var(--paper); font-size: 13px; }
@@ -44,12 +44,12 @@ section[id], #how { scroll-margin-block-start: 82px; }
   border-top: 1px solid #14213d1a; font-size: 16px;
 }
 .account-popover svg { color: var(--orange); }
-.account-popover button:is(:hover,:focus-visible) { background: #f7f6f3; border-radius: 10px; }
+.account-popover button:is(:hover,:focus-visible) { background: #f7f6f3; }
 .nav-actions button, .panel .row button { width: 44px; height: 44px; display: grid; place-items: center; position: relative; }
 .nav-actions svg { width: 21px; stroke-width: 1.6; }
 .nav-actions .nav-login {
   width: auto; padding-inline: 15px; white-space: nowrap;
-  border: 1px solid rgb(242 239 233 / .67); border-radius: 12px;
+  border: 1px solid rgb(242 239 233 / .67); border-radius: var(--control-radius);
   color: var(--paper); background: rgb(255 255 255 / .04);
   font-size: 15px; font-weight: 600;
 }
@@ -59,6 +59,7 @@ section[id], #how { scroll-margin-block-start: 82px; }
   .nav-login span:last-child { display: inline; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .account-popover button { transition: background-color .2s; }
   .nav-actions .nav-login { transition: color 220ms, background-color 220ms, border-color 220ms; }
 }
 @media (hover: hover) and (pointer: fine) {
@@ -103,7 +104,7 @@ section[id], #how { scroll-margin-block-start: 82px; }
   width: 100%;
   text-align: start;
   cursor: pointer;
-  border-radius: 10px;
+  border-radius: var(--control-radius);
   color: var(--ink);
   line-height: 1.65;
   justify-content: space-between;
@@ -153,7 +154,7 @@ footer { border-top: var(--rule); }
 .floating { display: grid; place-items: center; position: fixed; z-index: 3; inset-inline-end: 20px; bottom: 20px; width: 48px; height: 48px; border-radius: 50%; }
 .panel { margin: auto; width: min(440px, 90vw); max-height: 80dvh; overflow-y: auto; background: var(--canvas); color: var(--ink); border: var(--rule); border-radius: 18px; padding: 24px; }
 .panel h2 { margin: 0; font-size: 26px; }
-.panel input { margin-block: 12px; width: 100%; padding: 10px; border: var(--rule); border-radius: 10px; }
+.panel input { margin-block: 12px; width: 100%; padding: 10px; border: var(--rule); border-radius: var(--control-radius); }
 .panel li { padding-block: 8px; border-bottom: var(--rule); }
 .panel::backdrop { background: rgb(20 33 61 / .4); }
 @media(max-width: 800px) { .four { grid-template-columns: repeat(2,minmax(0,1fr)); } }

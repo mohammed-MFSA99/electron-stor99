@@ -36,7 +36,7 @@ export default function AssemblyResult({ result, prompt }: { result: AssemblerRe
   const partName = (id: string) => products.find(product => product.id === id)?.name ?? id;
   const isCopied = feedback === "تم نسخ قائمة القطع المتوفرة وتكلفتها.";
   const secondaryActionClass =
-    "inline-flex items-center justify-center gap-2 min-h-[46px] px-[22px] py-2 rounded-full bg-white border-2 border-[#14213D] [&>span]:relative [&>span]:top-px text-[#14213D] text-sm font-bold transition-colors duration-200 hover:bg-[#14213D] hover:border-[#14213D] hover:text-[#F2EFE9] active:bg-[#14213D] active:border-[#14213D] active:text-[#F2EFE9] disabled:opacity-50 disabled:cursor-not-allowed";
+    "inline-flex items-center justify-center gap-2 min-h-[46px] px-[22px] py-2 rounded-[var(--control-radius)] bg-white border-2 border-[#14213D] [&>span]:relative [&>span]:top-px text-[#14213D] text-sm font-bold transition-colors duration-200 hover:bg-[#14213D] hover:border-[#14213D] hover:text-[#F2EFE9] active:bg-[#14213D] active:border-[#14213D] active:text-[#F2EFE9] disabled:opacity-50 disabled:cursor-not-allowed";
 
   async function copyBom() {
     try {
@@ -160,7 +160,7 @@ export default function AssemblyResult({ result, prompt }: { result: AssemblerRe
             type="button"
             disabled={!available.length}
             onClick={() => { addMultipleItems(available); setIsCartOpen(true); }}
-            className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full bg-[#FF6B1A] text-[#14213D] hover:bg-[#FF7F36] active:bg-[#E85D0E] font-bold shadow-[0_6px_18px_-4px_rgba(255,107,26,0.45)] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+            className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-[#FF6B1A] text-[#14213D] hover:bg-[#FF7F36] active:bg-[#E85D0E] font-bold shadow-[0_6px_18px_-4px_rgba(255,107,26,0.45)] transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
           >
             <ShoppingBag className="w-4 h-4 shrink-0" aria-hidden="true" />
             <span>أضف القطع المتوفرة للسلة</span>

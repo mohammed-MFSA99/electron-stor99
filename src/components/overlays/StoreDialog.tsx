@@ -43,7 +43,7 @@ export default function StoreDialog({ title, onDismiss, className = "", hideHead
           type="button"
           aria-label="إغلاق"
           onClick={onDismiss}
-          className="w-9 h-9 shrink-0 rounded-full bg-transparent border-0 text-[#14213D]/70 flex items-center justify-center transition-colors duration-200 hover:bg-[#FEE2E2] hover:text-[#DC2626]"
+          className="size-11 shrink-0 bg-transparent border-0 text-[#14213D]/70 flex items-center justify-center transition-colors duration-200 hover:bg-[#FEE2E2] hover:text-[#DC2626]"
         >
           <X size={18} aria-hidden="true" />
         </button>
