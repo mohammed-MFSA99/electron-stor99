@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Bookmark, Check, Copy, ShoppingBag } from "lucide-react";
+import { Bookmark, Check, Copy, ShoppingBag, X } from "lucide-react";
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 import { useStore } from "@/context/StoreContext";
 import WhatsAppOrderButton from "@/components/overlays/WhatsAppOrderButton";
@@ -24,7 +24,7 @@ function PartThumb({ src }: { src: string }) {
   );
 }
 
-export default function AssemblyResult({ result, prompt }: { result: AssemblerResponse; prompt: string }) {
+export default function AssemblyResult({ result, prompt, onClose }: { result: AssemblerResponse; prompt: string; onClose?: () => void }) {
   const { products, addMultipleItems, setIsCartOpen, requestProjectSave } = useStore();
   const [feedback, setFeedback] = useState("");
   const heading = useRef<HTMLHeadingElement>(null);
@@ -48,9 +48,21 @@ export default function AssemblyResult({ result, prompt }: { result: AssemblerRe
   return (
     <article className="assembly-result rounded-3xl! shadow-xl" aria-label="نتيجة تجميع المشروع">
       <header className="bg-[#FAF8F5] border-b border-[#14213D]/10 px-6 sm:px-8 py-6 rounded-t-3xl">
-        <span className={result.is_verified_preset ? "verified-status" : "review-status"}>
-          {result.is_verified_preset ? "حزمة مراجعة ومعتمدة" : "يحتاج إلى مراجعة"}
-        </span>
+        <div className="flex items-start justify-between gap-4">
+          <span className={result.is_verified_preset ? "verified-status" : "review-status"}>
+            {result.is_verified_preset ? "حزمة مراجعة ومعتمدة" : "يحتاج إلى مراجعة"}
+          </span>
+          {onClose && (
+            <button
+              type="button"
+              aria-label="إغلاق نتيجة التجميع"
+              onClick={onClose}
+              className="w-11 h-11 -m-2 shrink-0 rounded-full bg-transparent border-0 text-[#14213D]/70 flex items-center justify-center transition-colors duration-200 hover:bg-[#FEE2E2] hover:text-[#DC2626] active:bg-[#FEE2E2] active:text-[#DC2626]"
+            >
+              <X size={20} aria-hidden="true" />
+            </button>
+          )}
+        </div>
         <h3 ref={heading} tabIndex={-1} className="mt-3 mb-1.5 text-[#14213D]">
           {result.title}
         </h3>

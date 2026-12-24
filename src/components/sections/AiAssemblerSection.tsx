@@ -252,7 +252,14 @@ export default function AiAssemblerSection() {
           </div>
         </div>
 
-        {selected && <AssemblyResult key={presetId || selected.prompt} result={selected.bundle} prompt={selected.prompt} />}
+        {selected && (
+          <AssemblyResult
+            key={presetId || selected.prompt}
+            result={selected.bundle}
+            prompt={selected.prompt}
+            onClose={() => { setSelected(null); setPresetId(""); }}
+          />
+        )}
       </div>
     </section>
   );
